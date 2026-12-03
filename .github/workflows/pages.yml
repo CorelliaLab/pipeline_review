@@ -27,7 +27,6 @@ jobs:
           mkdir -p _site/guides _site/reviews
           cp guides/*.md _site/guides/
           cp reviews/*.md _site/reviews/ 2>/dev/null || true
-          cp TWEETS.md _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
