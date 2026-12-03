@@ -1,0 +1,98 @@
+{
+ "v1": {
+  "phone": {
+   "page_height_px": 8240,
+   "screens": 9.8,
+   "words_on_page": 956,
+   "sections_h2": 10,
+   "header_buttons": 6,
+   "images": 16,
+   "videos": 1,
+   "embeds": 1,
+   "first_visual_screens": 0.77,
+   "first_sim_link_screens": 2.84,
+   "horizontal_overflow": false
+  },
+  "laptop": {
+   "page_height_px": 6622,
+   "screens": 8.3,
+   "words_on_page": 956,
+   "sections_h2": 10,
+   "header_buttons": 6,
+   "images": 16,
+   "videos": 1,
+   "embeds": 1,
+   "first_visual_screens": 0.63,
+   "first_sim_link_screens": 2.62,
+   "horizontal_overflow": false
+  },
+  "review_page": {
+   "words_on_page": 3081,
+   "screens": 11.1
+  }
+ },
+ "v2": {
+  "phone": {
+   "page_height_px": 11195,
+   "screens": 13.3,
+   "words_on_page": 1548,
+   "sections_h2": 11,
+   "header_buttons": 8,
+   "images": 19,
+   "videos": 1,
+   "embeds": 1,
+   "first_visual_screens": 0.91,
+   "first_sim_link_screens": 3.45,
+   "horizontal_overflow": false
+  },
+  "laptop": {
+   "page_height_px": 8309,
+   "screens": 10.4,
+   "words_on_page": 1548,
+   "sections_h2": 11,
+   "header_buttons": 8,
+   "images": 19,
+   "videos": 1,
+   "embeds": 1,
+   "first_visual_screens": 0.8,
+   "first_sim_link_screens": 2.87,
+   "horizontal_overflow": false
+  },
+  "review_page": {
+   "words_on_page": 2559,
+   "screens": 9.5
+  }
+ },
+ "v3": {
+  "phone": {
+   "page_height_px": 11421,
+   "screens": 13.5,
+   "words_on_page": 1636,
+   "sections_h2": 11,
+   "header_buttons": 9,
+   "images": 19,
+   "videos": 1,
+   "embeds": 1,
+   "first_visual_screens": 0.94,
+   "first_sim_link_screens": 3.66,
+   "horizontal_overflow": false
+  },
+  "laptop": {
+   "page_height_px": 8387,
+   "screens": 10.5,
+   "words_on_page": 1636,
+   "sections_h2": 11,
+   "header_buttons": 9,
+   "images": 19,
+   "videos": 1,
+   "embeds": 1,
+   "first_visual_screens": 0.8,
+   "first_sim_link_screens": 2.97,
+   "horizontal_overflow": false
+  },
+  "review_page": {
+   "words_on_page": 2283,
+   "screens": 9.2
+  }
+ }
+}

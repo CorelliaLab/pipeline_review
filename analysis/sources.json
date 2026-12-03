@@ -1,0 +1,9 @@
+{
+  "cutoff_utc": "2026-12-03T12:25:00Z",
+  "note": "Evidence freeze. Everything this perspective measures comes from these three repositories at these commits. Later commits are out of scope.",
+  "sources": [
+    {"key": "v1", "name": "slugbot", "url": "https://github.com/CorelliaLab/slugbot", "commit": "187560486034d2d6a490d80f5d9ceb58ef79ea5c", "role": "Perspective v1: first build, plus a one-shot six-persona self-review"},
+    {"key": "v2", "name": "slugbot_redux", "url": "https://github.com/CorelliaLab/slugbot_redux", "commit": "235adba681a7b3879dc8884d4ba3abc5403a3224", "role": "Perspective v2: one revision answering the v1 review, plus a fresh review"},
+    {"key": "v3", "name": "slugbot_recursive", "url": "https://github.com/CorelliaLab/slugbot_recursive", "commit": "005a27266543c77ee86730656b3e37bc204183c9", "role": "Perspective v3: a scored, recursive revise-review loop (iterations 00-03), plus META_REVIEW.md"}
+  ]
+}

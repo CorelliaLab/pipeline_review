@@ -1,0 +1,37 @@
+{
+ "about": "One grader's scores for the final released output of each version, on the 0-10 anchors of slugbot_recursive/reviews/RUBRIC.md (3-4 critical flaw, 5-6 major problems, 7-8 minor problems, 9-10 exemplary). Grader: Claude Opus 5.5, the same model that built and reviewed all three versions, reading the frozen repositories and their published reviews. This is circular by construction and is reported as one more noisy rater, not as ground truth. Criteria are the four a senior reviewer usually leads with, plus calibration (do the words match the numbers) and format fit (does it do the Open Perspective's job: inspire and hand off in 6-10 pages).",
+ "criteria": {
+  "novelty": "Is the delta over the closest prior work stated and defensible?",
+  "rigor": "Seeds, pairing, controls that can fail, held-out evaluation, effect sizes.",
+  "clarity": "Can a newcomer follow it in one sitting, with the strongest result first?",
+  "significance": "Would the field care, and does the result transfer beyond this setup?",
+  "calibration": "Does every headline sentence hold at the strength it is stated?",
+  "format_fit": "Does it do the Open Perspective's job (inspire and hand off; 6-10 pages; runnable)?"
+ },
+ "grades": {
+  "v1": {
+   "novelty": [5, "An unusual combination (contact-gossiped link-state steering a migrating collective), but no novelty statement and none of the closest work cited."],
+   "rigor": [3, "Two seeds per size, a completion test that cannot fail, and global reads in the decentralized sim."],
+   "clarity": [7, "Ten pages, one story, readable in a sitting; figures carry the argument."],
+   "significance": [5, "A charming demonstration; nothing yet says why a swarm should work this way."],
+   "calibration": [3, "'Touch-only', 'no central planner' and 'every run completed' are each false of the code."],
+   "format_fit": [8, "All seven deliverables, inside the page limit, and fun to pick up."]
+  },
+  "v2": {
+   "novelty": [5, "A 'What is new here' paragraph and the right neighbours, but the delta is asserted more than tested."],
+   "rigor": [5, "Ten seeds, intervals and a contract test, but unpaired comparisons and a metric that broken maps pass."],
+   "clarity": [6, "Fifteen pages; well organized, but it leads with its three weakest sentences."],
+   "significance": [6, "The sensing-contract-as-test idea transfers to any decentralized-robotics claim."],
+   "calibration": [4, "Three of seven headline claims were contradicted by the paper's own data."],
+   "format_fit": [6, "Past the page limit; the appendix 'what changed' helps returning readers."]
+  },
+  "v3": {
+   "novelty": [5, "Positioned neighbour by neighbour, honestly; the closest baseline (BEECLUST) is named but not run."],
+   "rigor": [7, "Pre-registered, paired, held-out seeds, single-variable oracles and controls that can fail."],
+   "clarity": [5, "Twenty-two pages and 21 tables; a 317-word abstract with eight numbers; hard to read in one sitting."],
+   "significance": [6, "The honest negative (a lone robot wins) is useful, but the case for the collective is still open."],
+   "calibration": [7, "Five of six final headline claims survive review; one wording fix promised but not landed."],
+   "format_fit": [4, "Reads as a full paper under review, not a perspective: the hand-off is buried under defense."]
+  }
+ }
+}

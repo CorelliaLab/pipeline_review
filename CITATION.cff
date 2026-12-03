@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this perspective, its scripts or its guides, please cite it."
+title: "Pipeline Review: One Idea, Three AI-Built Perspectives, and What a Review Loop Did and Did Not Improve"
+type: report
+date-released: 2026-12-03
+url: "https://corellialab.github.io/pipeline_review/"
+repository-code: "https://github.com/CorelliaLab/pipeline_review"
+license: CC-BY-4.0
+authors:
+  - family-names: Simmons
+    given-names: Von
+    affiliation: "Independent researcher"
+  - name: "Claude Opus 5.5"
+    affiliation: "Anthropic (AI collaborator: analysis, figures, drafting, guides, site; medium reasoning effort)"

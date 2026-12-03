@@ -1,0 +1,25 @@
+\begin{tabularx}{\linewidth}{@{}l X l@{}}
+\toprule
+ID & Claim, and what the review found & Fate \\
+\midrule
+\texttt{v1.touch} & \emph{Each robot can only touch its neighbors (touch-only swarm).} The v3 sim read global state (exact food positions, swarm size, a global clock). v2 retitled the work 'touch-first' and added a sensing contract with a test. & narrowed \\
+\texttt{v1.noplanner} & \emph{Each robot's own map removes the last central component.} True of the mechanism, false of the code: 'A perspective may simplify. It may not misdescribe its own code.' Fixed in v2 by moving every decision behind one observation-only function. & narrowed \\
+\texttt{v1.maprate} & \emph{Maps stay complete until messages become rarer than about one per second.} The rate test had no points between 0.5 and 2 Hz. v2 replaced it with a swept scaling law, which was itself narrowed later. & narrowed \\
+\texttt{v1.cycle} & \emph{The rules carry the full life cycle (every run completed).} The 'done' test could not fail on outcome, and degraded communication finished sooner. Replaced by outcome metrics in v2. & retracted \\
+\texttt{v1.hardware} & \emph{A \$118-per-robot design without custom electronics.} A GPIO conflict and other errata; v2 priced it at \$121 (camera-assisted) and \$164 (decentralized). & narrowed \\
+\texttt{v2.contract} & \emph{A test runs the decision function in an empty context to prove it reads nothing else.} Every later round re-ran the contract test and its negative control and it passed. Reviewers later found channel-level shortcuts outside the function (gossip to geometric neighbours, hearing while driving), which became R1 items. & survived \\
+\texttt{v2.order} & \emph{Starvation, not food, triggers aggregation through relayed click waves with a refractory period.} Accepted by the Naturalist in every later round (N1 = 7 in all four scored iterations). & survived \\
+\texttt{v2.speed} & \emph{On their own maps, slugs move as fast as with an oracle's true center.} The speed metric is blind to bad maps: at 0.25 Hz, broken slugs move faster (0.31-0.34) than at the default rate (0.20-0.22). & retracted \\
+\texttt{v2.law} & \emph{The message rate follows a hop-count law f* proportional to h/(2T(1-p)).} The 1/T part held; the linear-in-h part did not, and h is collinear with N. v3 states 'falls as 1/T, rises sublinearly with body size, not separable from N'. & narrowed \\
+\texttt{v2.noise} & \emph{Own maps (55\%) and oracle (70\%) succeed within the noise of 40 runs.} Paired over shared seeds, the oracle is ahead in 28 of 33 non-tied pairs, a 9.7-point gap (sign test p about 7e-5). & retracted \\
+\texttt{v2.recruit} & \emph{Most failures come from recruitment, not maps.} Contradicted by the same paired data; with 5\% pairing error, culminated share collapsed while joined share held. & retracted \\
+\texttt{v2.medium} & \emph{The swarm's only shared medium is physical contact.} Robots also hear clicks, see a lamp and share a compass frame. v3 lists those channels in its abstract. & narrowed \\
+\texttt{v3.maps} & \emph{59\% of the swarm culminates on maps vs 25\% on touch alone (40 paired runs).} The contrast replicates on held-out seeds (-33.8 vs -32.7 points). The level drops to 51\% on held-out seeds, which the paper does not yet lead with. & survived \\
+\texttt{v3.exact} & \emph{Exact positions for the same robots do not help; on held-out seeds they match the maps.} Confirmed in iteration 03, including under broadcast radio (+4.4 points, within noise). & survived \\
+\texttt{v3.mechanism} & \emph{Remembered contact membership is what the maps supply.} Retracted inside the loop when a pre-registered held-out test came back -2.8 $\pm$ 5.6 ('not shown'). The paper now says the maps supply 'a body center that does not jump'. & retracted \\
+\texttt{v3.dim} & \emph{With a lamp that gives no bearing, fitting the light gradient across the map doubles culmination (52\% vs 20\%).} The Postdoc ran the consensus control (one shared random heading): 12.5\% vs 53.3\%. The pooled-reading claim survives; the size of the gap may include some coherence. & survived \\
+\texttt{v3.lone} & \emph{A lone robot heading for the lamp does better on both tasks, so neither benchmark needs the collective yet.} An honest negative, found by the loop in iteration 02 and reproduced by the Champion in iteration 03. & survived \\
+\texttt{v3.radio} & \emph{A buildable 1 Hz broadcast costs 4 to 9 points of culminated share.} Numbers confirmed; Reviewer 2 and the Postdoc add that slug-phase airtime is understated, which is a caveat rather than a contradiction. & survived \\
+\texttt{v3.alone} & \emph{Each robot builds its map 'from physical contact alone'.} The response letter marked this wording fixed; the Advisor found it still in the abstract, and it is still there at the freeze. The maps also use compass bearings. & narrowed \\
+\bottomrule
+\end{tabularx}

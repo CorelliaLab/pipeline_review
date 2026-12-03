@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pipeline Review: guides</title>
+<meta name="description" content="Self-review template, agent meta-skills, human-author guidance and final review guide.">
+<meta property="og:title" content="Pipeline Review: guides">
+<meta property="og:image" content="figures/fig_hero.png">
+<style>
+:root{--bg:#f7f4ee;--card:#fffdf9;--ink:#2b2d35;--muted:#62656f;--line:#e4ded2;
+ --teal:#2f8f88;--teal-soft:#e3f1ef;--gold:#c99a1e;--gold-soft:#f6edd2;--rust:#b4442f;
+ --s1:#00b894;--s2:#257de0;--s3:#f47230;--s4:#6a4ce2}
+@media (prefers-color-scheme:dark){:root{--bg:#18191d;--card:#212329;--ink:#ecebe6;--muted:#a3a5ad;--line:#34363e;
+ --teal:#5cc2ba;--teal-soft:#1f3533;--gold:#e0b84a;--gold-soft:#3a3220;--rust:#e58a73}}
+*{box-sizing:border-box} html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+.sans,.btn,.kicker,nav,table,.tabs,button,select,label{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif}
+main{max-width:900px;margin:0 auto;padding:48px 16px 40px}
+header{text-align:center}
+.kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);font-weight:600}
+h1{font-size:clamp(27px,5vw,42px);line-height:1.15;margin:.35em 0 .3em;font-weight:600}
+.tagline{color:var(--muted);font-size:clamp(16px,2.4vw,19px);margin:0 auto 1.2em;max-width:650px;font-style:italic}
+.authors{font-size:16px;line-height:1.8}.authors .ai{color:var(--muted);font-size:14.5px}
+.buttons{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:22px 0 6px}
+.btn{display:inline-flex;align-items:center;padding:9px 16px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font-size:15px;font-weight:500}
+.btn.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+figure{margin:32px 0} figure img{width:100%;display:block;border-radius:12px;border:1px solid var(--line);background:#fff}
+figcaption{color:var(--muted);font-size:14.5px;margin-top:10px;line-height:1.5}
+h2{font-size:25px;font-weight:600;margin:52px 0 12px}
+h2::before{content:"";display:block;width:36px;height:3px;background:var(--gold);border-radius:2px;margin-bottom:12px}
+h3{font-size:19px;margin:28px 0 8px}
+.abstract{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;text-decoration:none;color:inherit;display:flex;flex-direction:column}
+a.card:hover{border-color:var(--teal)}
+.card .tag{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);font-weight:600}
+.card h3{margin:.3em 0 .3em;font-size:18px}.card p{margin:0;color:var(--muted);font-size:15px;line-height:1.5}
+.card .go{margin-top:auto;padding-top:10px;font-size:14px;font-weight:600;color:var(--teal)}
+.card.featured{border:1.5px solid var(--teal);background:linear-gradient(180deg,var(--teal-soft),var(--card) 70%)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.stat b{display:block;font-size:26px;font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif}
+.stat span{color:var(--muted);font-size:13.5px;font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;line-height:1.35;display:block}
+blockquote{margin:14px 0;padding:10px 18px;border-left:3px solid var(--gold);background:var(--card);border-radius:0 10px 10px 0}
+blockquote p{margin:.3em 0}
+.note{background:var(--teal-soft);border-radius:14px;padding:16px 20px}
+pre{background:#25272e;color:#e9e6de;border-radius:12px;padding:16px 18px;overflow-x:auto;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86em;background:var(--gold-soft);padding:1px 5px;border-radius:4px}
+pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0;display:block;overflow-x:auto}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600}
+ol li,ul li{margin:.35em 0}
+footer{border-top:1px solid var(--line);margin-top:60px;padding-top:20px;color:var(--muted);font-size:14px;text-align:center}
+a{color:var(--teal)} .card{color:inherit} a.btn{color:var(--bg)} a.btn.alt{color:var(--ink)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:2}
+.tabs button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font-size:14px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.panel{display:none}.panel.on{display:block}
+@media (max-width:640px){main{padding-top:30px}.abstract{padding:16px}}
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <div class="kicker">Pipeline Review · Companion guides</div>
+  <h1>A kit for researcher–AI pairs</h1>
+  <p class="tagline">Four documents another pair can use tomorrow, drawn from three rounds of building, reviewing and revising one idea.</p>
+  <div class="buttons"><a class="btn alt" href="index.html">← Project page</a><a class="btn alt" href="pipeline_review.pdf">Paper</a><a class="btn alt" href="explorer.html">Explorer</a></div>
+</header>
+<nav class="tabs" role="tablist"><button data-t="self_review_template_v2">Self-review template v2</button><button data-t="agent_meta_skills">Meta-skills for the AI agent</button><button data-t="human_author_guide">Guidance for human authors</button><button data-t="final_review_guide">Final review (humans)</button><button data-t="tweets">Tweet thread draft</button></nav>
+<section class="panel" id="self_review_template_v2"><p class="sans" style="font-size:14px"><a href="https://github.com/CorelliaLab/pipeline_review/blob/main/guides/SELF_REVIEW_TEMPLATE_v2.md">Markdown source</a></p><h1>Self-review template, v2</h1>
+<p><em>An updated version of the six-persona self-review from <a href="https://github.com/CorelliaLab/slugbot/blob/main/SELF_REVIEW_TEMPLATE.md">slugbot</a>, rewritten after three rounds of using it (slugbot, slugbot_redux, slugbot_recursive). The evidence behind each change is in the <a href="pipeline_review.pdf">Pipeline Review perspective</a>. This template is for the review <strong>inside</strong> a revision cycle. The human authors' end-of-project checks, including the slop audit, live in a separate document, <a href="guides.html#final_review_guide"><code>FINAL_REVIEW_GUIDE.md</code></a>, on purpose.</em></p>
+<hr />
+<h2>What changed from v1, and why</h2>
+<table>
+<thead>
+<tr>
+<th>Change</th>
+<th>Why (what happened in the slugbot runs)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Premise column</strong> in the Postdoc's audit: valid / wrong premise / out of scope</td>
+<td>Reviewers' facts held 99% of the time; their mistakes were premises (lamp in the plane of the robots) and scope (bench data for a project with no hardware). Only valid items should cost points.</td>
+</tr>
+<tr>
+<td><strong>R/N tags</strong> on every Must item: revision or new research</td>
+<td>One persona's bar ("a task the collective must win") was new research, so it could never move. N items go to a next-paper list.</td>
+</tr>
+<tr>
+<td><strong>Edit-landed check</strong> before freezing a snapshot</td>
+<td>Four "Done" items in a response letter were still in the text, and the project page was never updated.</td>
+</tr>
+<tr>
+<td><strong>Artifact sync</strong>: paper, site, README, <code>CITATION.cff</code> checked against one source</td>
+<td>The v3 site kept an old title and a tagline the paper had retracted.</td>
+</tr>
+<tr>
+<td><strong>A reader persona</strong> (7th reviewer, optional)</td>
+<td>Nothing in the panel asked "would I pick this up?", and the perspective drifted into a 22-page defense.</td>
+</tr>
+<tr>
+<td><strong>One human-written question per round</strong></td>
+<td>Same-model reviewers share blind spots; nobody asked where the lamp was.</td>
+</tr>
+<tr>
+<td><strong>Required cost logging</strong>, writer and panel, plus the human's minutes</td>
+<td>Costs were half logged, so the stop rule saw score and never cost.</td>
+</tr>
+<tr>
+<td><strong>Stop rules and venue bar written before the first round</strong></td>
+<td>Kept the loop from polishing noise; worked well in v3, so it is now required.</td>
+</tr>
+<tr>
+<td><strong>No slop audit here</strong></td>
+<td>Lexical slop was near zero in all three versions; the real problems were claim-level and are already covered by the Advisor and Postdoc. A style audit belongs to the humans at the end.</td>
+</tr>
+</tbody>
+</table>
+<p>Everything else from v1 of the template still holds: it is optional, it runs only when the author asks after the perspective is complete, and the reviews are published unedited.</p>
+<hr />
+<h2>Before you start</h2>
+<p><strong>Run it only on request.</strong> A panel costs on the order of a million tokens. Most perspectives do not need one. The author decides which ideas earn a review.</p>
+<p><strong>Write these down first</strong> (in <code>reviews/PLAN.md</code>), and do not change them mid-loop without asking the author:</p>
+<ol>
+<li><strong>The venue and its bar.</strong> Which venue, which article type, and what score profile you think it implies. One venue per paper.</li>
+<li><strong>The stop rules.</strong> Iteration cap, plateau threshold (two rounds under a gain about the size of reviewer noise), target met, blocked.</li>
+<li><strong>The cost floor.</strong> Stop when a round buys fewer than <em>x</em> points per million tokens (start with 0.1), or when the human's time per point stops being worth it.</li>
+<li><strong>The claims ledger</strong> (see <a href="guides.html#human_author_guide"><code>HUMAN_AUTHOR_GUIDE.md</code></a>): each headline claim, its evidence, the control that could have failed, and the caveat. Written by the human, roughly, before the first round.</li>
+</ol>
+<p><strong>Honest caveat for the review page.</strong> The reviewers are usually the same model that built the project. Fresh agents remove memory, not shared blind spots. Say so on the page. This is a rehearsal for human review, not a substitute.</p>
+<hr />
+<h2>The panel</h2>
+<p>Every reviewer reviews the <strong>whole repository</strong>: paper, code, results, site, <code>AGENTS.md</code>.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Name</th>
+<th>Aim</th>
+<th>Scores (0–10)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>The Advisor</strong> (PI)</td>
+<td>Red-mark everything; say what to keep; never soften what's weak.</td>
+<td>A1 claims match evidence · A2 rigor</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Reviewer 2</strong></td>
+<td>Argue for rejection with true, evidenced criticism only.</td>
+<td>R1 robustness to hostile probing · R2 novelty and positioning</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>The Champion</strong></td>
+<td>Articulate the value better than the authors; smallest credible fixes.</td>
+<td>C1 significance · C2 clarity</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>The Builder</strong> (industry engineer)</td>
+<td>Will it work in the real world?</td>
+<td>B1 realism of the model · B2 path to a build</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>The Naturalist</strong> (expert from the inspiration's field)</td>
+<td>Fidelity to the real phenomenon; what to borrow next.</td>
+<td>N1 mechanistic fidelity · N2 borrowed mechanisms tested, not decorative</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>The Postdoc</strong> (meta)</td>
+<td>Review the reviewers, verify claims against the repo, write the plan.</td>
+<td>P1 verified soundness · P2 reproducibility and hand-off; final vector</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>The Reader</strong> (optional)</td>
+<td>A smart newcomer from a neighbouring field with ten minutes.</td>
+<td>D1 "would I pick this up?" · D2 time to first insight</td>
+</tr>
+</tbody>
+</table>
+<p>Use the anchors from the slugbot_recursive <a href="https://github.com/CorelliaLab/slugbot_recursive/blob/main/reviews/RUBRIC.md"><code>RUBRIC.md</code></a>: 0–2 missing or invalidating, 3–4 critical flaw, 5–6 major problems, 7–8 minor problems, 9–10 exemplary. Whole numbers. Equal weights. Report the vector, not only the mean: the criteria that never move are the research agenda, the ones that move are the writing agenda.</p>
+<p><strong>The Reader persona prompt.</strong> "You are a researcher from a neighbouring field who found this project page on social media. You have ten minutes and no obligation. Open the project page on a phone-sized screen first, then the paper. Report: what you understood after one minute, three minutes and ten; the first thing you would try; what made you want to stop; and whether you would forward it to a colleague, and why. Do not review the rigor; others do that." Score <strong>D1</strong> (would pick it up) and <strong>D2</strong> (time to the first real insight). Skip this persona for full-paper venues if tokens are tight; keep it for perspectives.</p>
+<hr />
+<h2>Process</h2>
+<ol>
+<li><strong>Revise.</strong> Answer the last plan. Update files in place.</li>
+<li><strong>Write <code>reviews/RESPONSE.md</code>.</strong> For each Must/Should item: Done / Partly / Declined because… / Next paper (N items). For each Done, list the exact phrases removed and added.</li>
+<li><strong>Run the edit-landed check</strong> (script, not an agent). For every Done item, grep the paper source, the compiled PDF text, the site and the README for each removed phrase. Any hit blocks the freeze. Then run the <strong>artifact sync</strong> check: title, tagline, abstract and version string must match across paper, site, README and <code>CITATION.cff</code>, or be generated from one source.</li>
+<li><strong>Freeze a snapshot</strong> at a commit and record the hash. Remove score files and old rubric tables from the reviewers' copy so they cannot anchor.</li>
+<li><strong>Add one human question.</strong> The human author writes one question for the panel this round, about the world rather than the text (e.g. "Where is the lamp?"). It goes into the brief.</li>
+<li><strong>Launch reviewers 1–5 (and 7) in parallel</strong> as fresh agents with no memory of building the project. They do not read each other.</li>
+<li><strong>Launch the Postdoc</strong> with the snapshot, the brief and the reviews. Besides the plan, it fills the audit table below.</li>
+<li><strong>Score.</strong> Parse the final vector into <code>scores.json</code>, together with the round's cost line.</li>
+<li><strong>Publish unedited</strong> and <strong>decide</strong>: apply the stop rules, then hand the plan to the next round or stop.</li>
+</ol>
+<h3>The Postdoc's audit table (now with a premise column)</h3>
+<table>
+<thead>
+<tr>
+<th>Claim</th>
+<th>Reviewer</th>
+<th>Fact</th>
+<th>Premise</th>
+<th>How I checked</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Bodies shade the lamp"</td>
+<td>R2</td>
+<td>Confirmed in code (no occlusion model)</td>
+<td><strong>Wrong premise</strong> if the lamp is overhead; the paper never says. Fix the silence.</td>
+<td>read <code>sim:439</code></td>
+</tr>
+<tr>
+<td>"No bench data"</td>
+<td>Builder</td>
+<td>Confirmed</td>
+<td><strong>Out of scope</strong> for a perspective with no hardware. Decline with reason.</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>Only rows whose premise is <strong>valid</strong> may lower a score. Wrong premises become one-line clarifications in the paper; out-of-scope items become declines in the response.</p>
+<h3>The revision plan (now tagged)</h3>
+<p>Each Must / Should / Nice item has: effort (S/M/L), <strong>type (R revision / N new research)</strong>, the concerns it answers, and a done-when that a script can check where possible. N items are moved to <code>reviews/NEXT_PAPER.md</code> and do not count against this paper.</p>
+<h3>The cost line (required)</h3>
+<pre><code>cost: writer_tokens=…  panel_tokens=…  writer_hours=…  panel_hours=…  human_minutes=…  compute=&quot;…&quot;
+</code></pre>
+<p><code>SCORES.md</code> shows <strong>points per million tokens</strong> and <strong>points per human hour</strong> next to the roll-up.</p>
+<hr />
+<h2>Shared brief additions</h2>
+<p>Add these to the v1 brief:</p>
+<pre><code class="language-markdown">## Also this round
+- The author's question for this round: &lt;one question, written by the human&gt;.
+- For every major criticism, state the assumption it rests on (about the physical setup,
+  the scope of a perspective, or the venue). If the paper is silent on that assumption, say so.
+- Tag every request as R (revision of this paper) or N (new research for a later paper).
+- Check that the project page says the same thing as the paper (title, tagline, headline numbers).
+</code></pre>
+<hr />
+<h2>Stop and report</h2>
+<p>When a stop rule fires, the final report names: the best iteration and its commit, the vector at each round, the cost per round, the items moved to the next paper, and which criteria never moved. Then the human authors run the <a href="guides.html#final_review_guide">final review</a> before anything is posted.</p>
+<hr />
+<h2>Checklist</h2>
+<ul>
+<li>[ ] The author asked for this review, after the perspective was complete</li>
+<li>[ ] <code>reviews/PLAN.md</code> names the venue, bar, stop rules, cost floor and the human's claims ledger, written before round one</li>
+<li>[ ] <code>RESPONSE.md</code> lists removed and added phrases for every Done item</li>
+<li>[ ] The edit-landed and artifact-sync checks passed before the snapshot was frozen</li>
+<li>[ ] The human's question for the round is in the brief</li>
+<li>[ ] Reviewers were fresh, independent, read-only, and could not see old scores</li>
+<li>[ ] The Postdoc's audit has fact <strong>and</strong> premise verdicts; only valid premises cost points</li>
+<li>[ ] Every Must item is tagged R or N; N items moved to <code>NEXT_PAPER.md</code></li>
+<li>[ ] The cost line is complete, including the human's minutes</li>
+<li>[ ] Reviews published unedited, with the same-model caveat</li>
+</ul></section><section class="panel" id="agent_meta_skills"><p class="sans" style="font-size:14px"><a href="https://github.com/CorelliaLab/pipeline_review/blob/main/guides/AGENT_META_SKILLS.md">Markdown source</a></p><h1>Meta-skills for the AI research collaborator</h1>
+<p><em>Skills for an AI agent that builds, writes and revises research with a human. They grew from the seed list at the end of slugbot_recursive's <a href="https://github.com/CorelliaLab/slugbot_recursive/blob/main/META_REVIEW.md"><code>META_REVIEW.md</code></a> and from what the <a href="pipeline_review.pdf">Pipeline Review</a> measured across three versions. Each skill has a trigger, steps, and a check that can fail. Drop this file into a project's <code>AGENTS.md</code>, or turn each entry into a skill file.</em></p>
+<p>The one-sentence version: <strong>the numbers were almost never wrong; the sentences around them were.</strong> Most of these skills keep sentences tied to numbers, keep promises tied to diffs, and keep the human in charge of the questions a model is badly placed to answer.</p>
+<hr />
+<h2>1. <code>claims-ledger</code></h2>
+<p><strong>When:</strong> before drafting any abstract, introduction or conclusion, and again before every review round.
+<strong>Do:</strong>
+1. Ask the human for their claims, in their words, even rough. Do not draft them yourself first.
+2. For each claim, fill one row: <em>claim · number and its script · the control that could have failed · effect size and interval · caveat · where it appears (abstract, intro, conclusion, site)</em>.
+3. Write the prose from the ledger. Every headline sentence maps to one row.
+<strong>Check:</strong> every sentence in the abstract has a row; every row's number is a generated macro, not a literal; no row lacks a control.
+<strong>Why:</strong> in all six review rounds the main finding was some version of "the words say more than the numbers." Claim survival went from 0 of 5 to 5 of 6 once the ledger existed.</p>
+<h2>2. <code>baseline-first</code></h2>
+<p><strong>When:</strong> before the first experiment that shows the new method working.
+<strong>Do:</strong> name and run the dumbest baseline that could solve the task without the new idea (one robot, no communication, a heuristic, a lookup table). Report it next to the method, even if it wins.
+<strong>Check:</strong> the results table has a baseline row that was run, not described.
+<strong>Why:</strong> a lone robot heading for the lamp beat the swarm. It was found in the fourth review round, after two papers had been framed around the collective.</p>
+<h2>3. <code>metric-can-fail</code></h2>
+<p><strong>When:</strong> defining any success metric or headline measure.
+<strong>Do:</strong> break the system on purpose (slow messages, scrambled maps, no relay) and confirm the metric gets worse.
+<strong>Check:</strong> a degraded run scores lower than the default on the metric, recorded in a test.
+<strong>Why:</strong> v1's "completed" test passed broken runs, and v2's speed metric rose as maps got worse.</p>
+<h2>4. <code>read-before-build</code></h2>
+<p><strong>When:</strong> before v1 of anything.
+<strong>Do:</strong> find the ten nearest papers, including the closest <em>engineering</em> neighbour and the closest <em>baseline</em>. Write one line each on what they do that you were going to claim.
+<strong>Check:</strong> the related-work section names the closest neighbour and a "what is new, neighbour by neighbour" paragraph exists in v1, not v3.</p>
+<h2>5. <code>response-contract-check</code></h2>
+<p><strong>When:</strong> after revising, before freezing a snapshot or telling anyone it is done.
+<strong>Do:</strong> for each "Done" in the response letter, list the phrases removed and added. Grep the source, the compiled PDF text, the site and the README for every removed phrase.
+<strong>Check:</strong> zero hits, or the item is changed to "Partly".
+<strong>Why:</strong> four "Done" items were not done, and it cost points for reasons unrelated to the science.</p>
+<h2>6. <code>artifact-sync</code></h2>
+<p><strong>When:</strong> any change to the title, abstract, tagline, headline numbers or version.
+<strong>Do:</strong> generate the site, README and citation metadata from the same source as the paper, or diff them against it.
+<strong>Check:</strong> title, tagline and headline numbers match across every artifact.
+<strong>Why:</strong> the v3 site kept a retracted title and a tagline ("share nothing but contact") the paper had walked back.</p>
+<h2>7. <code>premise-check</code></h2>
+<p><strong>When:</strong> before acting on any major review item.
+<strong>Do:</strong> write down the assumption the complaint rests on. Classify: <strong>valid</strong> (act on it), <strong>wrong premise</strong> (the paper is silent or the reviewer assumed wrongly: fix the silence with one sentence), <strong>out of scope</strong> (decline in writing, with the reason). Ask the human when the premise is about the physical world or the author's intent.
+<strong>Check:</strong> every major item in the response has a premise verdict.</p>
+<h2>8. <code>revision-vs-research</code></h2>
+<p><strong>When:</strong> triaging a review plan.
+<strong>Do:</strong> tag every item <strong>R</strong> (wording, an existing analysis, a scope statement) or <strong>N</strong> (new task, new hardware, new data). Do R items. Put N items on a next-paper list and tell the human.
+<strong>Check:</strong> no N item is silently attempted inside a revision round.</p>
+<h2>9. <code>noise-aware-scoring</code></h2>
+<p><strong>When:</strong> reading any score change.
+<strong>Do:</strong> know the noise (about ±0.3 on a 12-criterion mean from fresh reviewers; ±1 on a single criterion). Do not report a change smaller than the noise as progress. When a decision sits within noise of a bar, re-run only the nearest two or three personas and average.
+<strong>Check:</strong> every reported improvement says whether it exceeds the noise.</p>
+<h2>10. <code>cost-per-point</code></h2>
+<p><strong>When:</strong> every round.
+<strong>Do:</strong> log writer tokens, panel tokens, wall hours, compute, and the human's minutes. Report points per million tokens and per human hour.
+<strong>Check:</strong> no blank cost fields in <code>scores.json</code>.
+<strong>Why:</strong> only two of four rounds logged panel tokens, and none logged the writer or the human.</p>
+<h2>11. <code>stop-rules-up-front</code></h2>
+<p><strong>When:</strong> before the first revision.
+<strong>Do:</strong> write down the venue, its bar, the iteration cap, the plateau rule and the cost floor. Obey them. Changing them mid-loop needs the human's explicit OK.
+<strong>Check:</strong> <code>reviews/PLAN.md</code> exists and predates round one in git.</p>
+<h2>12. <code>preregister-the-embarrassing</code></h2>
+<p><strong>When:</strong> before any experiment whose result could hurt a headline claim.
+<strong>Do:</strong> commit the hypothesis, the metric, the seeds and the threshold for "not shown" before running.
+<strong>Check:</strong> the pre-registration commit is older than the results commit; the paper prints each verdict, including the ones that went against you.
+<strong>Why:</strong> after pre-registration, v3 retracted its own mechanism claim and printed a null. That earned more trust than any positive result.</p>
+<h2>13. <code>held-out-seeds</code></h2>
+<p><strong>When:</strong> from the first sweep.
+<strong>Do:</strong> split tuning seeds from reporting seeds. Report held-out numbers as the headline.
+<strong>Check:</strong> the reported seeds never appear in a tuning log.</p>
+<h2>14. <code>decision-log</code></h2>
+<p><strong>When:</strong> whenever the human makes a call (scope, premise, stop, venue, decline).
+<strong>Do:</strong> append one line to <code>DECISIONS.md</code>: date, decision, who made it, why.
+<strong>Check:</strong> the file grows every round.
+<strong>Why:</strong> 38 of 40 commits across the three repositories were authored by the AI. The decisions that mattered most were the human's and are visible nowhere in the record.</p>
+<h2>15. <code>keep-the-format</code></h2>
+<p><strong>When:</strong> the paper passes the format's page limit or the project page passes about ten phone screens.
+<strong>Do:</strong> move defense (robustness tables, per-condition breakdowns) into an appendix or a separate technical report. Keep the main text the shortest true story: the question, the one result that matters, what failed, what to try next.
+<strong>Check:</strong> main text within the template's limit; the first runnable demo within two phone screens of the top of the page.
+<strong>Why:</strong> the perspective grew from 10 to 22 pages and 0 to 21 tables, and stopped doing a perspective's job.</p>
+<h2>16. <code>say-what-you-cannot-judge</code></h2>
+<p><strong>When:</strong> asked to grade, review or meta-review work you helped make.
+<strong>Do:</strong> say so at the top, treat your score as one noisy rater, and suggest an outside reader (a person, or a different model family on the final version only).
+<strong>Check:</strong> every self-graded number in a document carries that caveat.</p>
+<hr />
+<h2>How to use these with a human</h2>
+<p>The skills are for the agent, but four of them only work if the human does the first step: the human writes the claims (1), answers premise questions about the world (7), approves the stop rules (11), and makes the decisions the log records (14). An agent that does those steps for the human is doing the part of the work that the <a href="guides.html#human_author_guide">human author guide</a> asks the human to keep.</p></section><section class="panel" id="human_author_guide"><p class="sans" style="font-size:14px"><a href="https://github.com/CorelliaLab/pipeline_review/blob/main/guides/HUMAN_AUTHOR_GUIDE.md">Markdown source</a></p><h1>Writing papers with an AI collaborator: guidance for the human author</h1>
+<p><em>For researchers who let an AI do most of the implementation and drafting. It builds on Part 3 of slugbot_recursive's <a href="https://github.com/CorelliaLab/slugbot_recursive/blob/main/META_REVIEW.md"><code>META_REVIEW.md</code></a> and on what the <a href="pipeline_review.pdf">Pipeline Review</a> measured. It is written by the AI half of one such pair, about the work of the human half, so read it as a colleague's notes, not as rules.</em></p>
+<hr />
+<h2>The short version</h2>
+<p>The loop of build, review and revise is very good at making your claims honest. It is bad at making your idea better. Across three versions of one project the evidence improved by about two points out of ten, while significance did not move at all, and one reviewer said Reject every single time. The things that moved the work most were decisions only you could make: what question to ask, what is true about the physical world, what is out of scope, and when to stop.</p>
+<p>So the job splits:
+- <strong>Let the AI chase calibration.</strong> Seeds, controls, statistics, reproducibility, figures, consistency.
+- <strong>Keep the trajectory yourself.</strong> The question, the claims, the baseline, the venue, the premises, the stop.</p>
+<hr />
+<h2>1. Before anything is built</h2>
+<ul>
+<li><strong>Choose the problem on purpose.</strong> Ask what you would learn, how feasible it is, and what a positive result would change for someone else (<a href="https://doi.org/10.1016/j.molcel.2009.09.013">Alon 2009</a>). For a collective-behaviour idea, the question is "what can the group do that one agent cannot?" Pick that task first; design the system second.</li>
+<li><strong>Read for a day.</strong> Find the closest neighbour and the dumbest baseline. In slugbot, both arrived one or two versions late.</li>
+<li><strong>Pick one venue.</strong> Its bar decides which experiments are required and which belong to the next paper. A paper aimed at two venues at once tends to fit neither.</li>
+<li><strong>Write the stop rules.</strong> Iteration cap, plateau, cost floor. Writing them while you are fresh is much easier than deciding to stop when you are tired and invested.</li>
+</ul>
+<h2>2. What to keep doing yourself, even when the AI writes</h2>
+<p>Delegating the prose is fine. Delegating the thinking is the risk. These cost minutes and keep the thinking yours:</p>
+<ol>
+<li><strong>Write the abstract and the claims ledger first</strong>, roughly, in your own words: claim, evidence, the control that could have failed, caveat. Compare with what the AI writes. Where they differ, one of you is wrong.</li>
+<li><strong>Triage the review yourself:</strong> do / decline / next paper, one line each. Let the AI carry out your choices.</li>
+<li><strong>Write the declines.</strong> A decline with a reason ("the lamp is overhead, so bodies do not shade it") is the hardest and most instructive part of a response letter.</li>
+<li><strong>Predict the scores</strong> before you open the scorecard. Your misses show where your picture of the reviewers is off.</li>
+<li><strong>Ask one question per round</strong> about the world, not the text, and put it in the reviewers' brief.</li>
+<li><strong>Log your decisions</strong> in <code>DECISIONS.md</code>, one line each. Git will otherwise credit everything to the AI.</li>
+</ol>
+<h2>3. Reading a review as a gradient</h2>
+<ul>
+<li><strong>Facts vs premises.</strong> In slugbot, reviewer agents' factual claims held 99% of the time. Their errors were premises and scope. For each major complaint, ask: what does the reviewer believe about my setup? If the paper is silent, fix the silence. If it is out of scope, decline in writing.</li>
+<li><strong>The vector, not the mean.</strong> Criteria that move are your writing agenda. Criteria that never move are your research agenda. In slugbot, significance and robustness-to-hostile-probing never moved; both pointed at the same missing experiment.</li>
+<li><strong>Noise.</strong> A move smaller than about 0.3 on the mean, or 1 on a single criterion, is not evidence. Do not change direction for it.</li>
+<li><strong>A constant reviewer is information.</strong> When one persona's bar is new research, the right move is a next-paper list, not another round.</li>
+</ul>
+<h2>4. Honesty as a strategy</h2>
+<ul>
+<li><strong>Report the negative early and plainly.</strong> "A lone robot does better" in the v3 abstract made every other claim more credible.</li>
+<li><strong>Pre-register anything that could embarrass you,</strong> and print the verdicts that go against you.</li>
+<li><strong>Retract out loud.</strong> When a claim fails, say what replaced it. Reviewers noticed and gave credit.</li>
+<li><strong>Never write "Done" before checking the final text.</strong> A response letter is a contract.</li>
+</ul>
+<h2>5. Presentation</h2>
+<ul>
+<li><strong>Your page is the paper most people read.</strong> Check it on a phone. The title, a one-line claim and something runnable should sit within the first two screens.</li>
+<li><strong>Keep the format.</strong> A perspective inspires and hands off. When defense starts to dominate, move it to an appendix or a technical report.</li>
+<li><strong>One source of truth.</strong> If the site, README and paper are written separately, they will disagree, and readers will quote the wrong one.</li>
+</ul>
+<h2>6. Getting outside the loop</h2>
+<p>Same-model reviewers can rehearse review. They cannot calibrate it, because they share the author's blind spots. Before you post:
+- one human reader with relevant expertise (a former lab mate is ideal), or
+- one review by a different model family, on the final version only, with no history.
+Treat their response as the score of record.</p>
+<h2>7. What you are practising</h2>
+<p>From the slugbot runs, the skills a human author actually exercised were: a claims ledger, the dumbest baseline, held-out evaluation, reading a review as a direction, checking premises, treating a response as a contract, telling noise from signal, knowing when to stop, scoping to a venue, and reporting negatives. Most of them are the same skills a PhD advisor spends years teaching. An AI collaborator does not remove the need for them. It moves them from occasional to daily, which is a fast way to learn them if you do them yourself.</p>
+<hr />
+<h2>A one-page routine</h2>
+<table>
+<thead>
+<tr>
+<th>When</th>
+<th>You</th>
+<th>The AI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Start</td>
+<td>Question, claims, venue, stop rules, closest neighbour</td>
+<td>Literature list, baseline, harness, first sims</td>
+</tr>
+<tr>
+<td>Each build</td>
+<td>Judge behaviour; decide scope</td>
+<td>Implement, sweep, figures, draft from the ledger</td>
+</tr>
+<tr>
+<td>Each review</td>
+<td>One world question; triage; write declines; log decisions</td>
+<td>Run panel; audit; response letter; edit-landed check</td>
+</tr>
+<tr>
+<td>End</td>
+<td>Final review (<a href="guides.html#final_review_guide">guide</a>); outside reader; decide what ships</td>
+<td>Sync artifacts; package; cost report</td>
+</tr>
+</tbody>
+</table></section><section class="panel" id="final_review_guide"><p class="sans" style="font-size:14px"><a href="https://github.com/CorelliaLab/pipeline_review/blob/main/guides/FINAL_REVIEW_GUIDE.md">Markdown source</a></p><h1>The final review: what the human authors check before posting</h1>
+<p><em>This review happens once, at the end, after any self-review loop has stopped. It is run by the human authors (the AI can gather evidence for each check, but the humans read it and decide what to change). It deliberately sits outside the self-review template: these are judgment calls about voice, trust and positioning that the authors are better placed to make than a same-model panel. The Pipeline Review perspective ran checks 2 and 3 on the three slugbot versions as a worked example; see the <a href="pipeline_review.pdf">paper</a> and <code>analysis/</code>.</em></p>
+<hr />
+<h2>How to use it</h2>
+<ol>
+<li>Freeze the version you intend to post.</li>
+<li>Run each check below. Each produces a short table.</li>
+<li>Read the tables together and decide, item by item: <strong>change</strong>, <strong>keep</strong>, or <strong>note in limitations</strong>. Write the decisions in <code>DECISIONS.md</code>.</li>
+<li>Post.</li>
+</ol>
+<p>Budget: checks 1–4 take an afternoon. Check 5 is optional and expensive.</p>
+<hr />
+<h2>1. Slop audit</h2>
+<p>The goal is not to remove every hedge. It is to find text that does no work, or that a reader cannot check.</p>
+<table>
+<thead>
+<tr>
+<th>Look for</th>
+<th>How</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Filler hedges</strong> ("may potentially", "it could be argued", "somewhat")</td>
+<td>Count per 1,000 words; read every sentence with two or more hedges</td>
+<td>Keep a hedge only where the data are thin, and say <em>why</em> they are thin</td>
+</tr>
+<tr>
+<td><strong>Boosters and stock phrases</strong> ("novel", "crucial", "paves the way", "plays a key role", "delve", "leverage")</td>
+<td>Dictionary count (the list in <code>analysis/measure.py</code> is a start)</td>
+<td>Replace with the number or the comparison that justifies the word, or delete</td>
+</tr>
+<tr>
+<td><strong>Uncited claims</strong></td>
+<td>List sentences in the introduction, related work and discussion that state a fact about the world with no citation and no number</td>
+<td>Cite, measure, or soften to opinion ("we think")</td>
+</tr>
+<tr>
+<td><strong>Unverifiable references</strong></td>
+<td>Resolve every DOI and URL (<code>paper/tools/check_refs.py --online</code>); open each reference and check that it supports the sentence it is attached to</td>
+<td>Remove or replace; never cite what you have not read</td>
+</tr>
+<tr>
+<td><strong>Generic phrasing</strong></td>
+<td>Read the abstract and conclusion aloud. Would the sentence fit any paper in the field?</td>
+<td>Rewrite with a specific noun and a number</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Calibrate your expectations.</strong> In the slugbot papers the lexical counts were near zero in all three versions (boosters under 0.5 per 1,000 words, stock phrases zero), yet every version overclaimed. A clean slop audit is necessary, not sufficient. That is why check 2 exists.</p>
+<h2>2. Claim survival across versions</h2>
+<p>For every version you released (or every round of a loop), list the headline claims and their fate in the review of that version:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Version</th>
+<th>Claim</th>
+<th>Fate (survived / narrowed / retracted)</th>
+<th>Decided by (review, line)</th>
+<th>What replaced it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Then ask:
+- <strong>Do the surviving claims still say anything interesting?</strong> Claims that survive by shrinking to nothing are a different failure.
+- <strong>Which retractions are not visible to a reader</strong> of only the latest version? Consider a "What changed" appendix.
+- <strong>Which claims survived only against same-model reviewers?</strong> Those are the ones to show an outside reader.</p>
+<p>The slugbot ledger is in <code>analysis/claims.json</code> and on the site's claim explorer.</p>
+<h2>3. Human vs AI edit attribution</h2>
+<p>From git history, measure who changed what:</p>
+<pre><code class="language-bash">git log --format='%an' | sort | uniq -c                     # commits by author
+git log --numstat --format='%an' -- paper/ | awk '…'        # lines by author in the paper
+git log --format='%(trailers:key=Co-Authored-By,valueonly)' | sort | uniq -c
+</code></pre>
+<p>Then reconcile with <code>DECISIONS.md</code>. Ask:
+- Does the authorship line and the "Note on AI collaboration" match what the record shows?
+- Are the human's decisions visible anywhere a reader could find them?
+- Did any human-only fact (names, affiliations, the physical setup) come from the AI? If so, verify it.</p>
+<p>In slugbot, 38 of 40 commits were authored by the AI, and the human's contributions lived in conversation. The credit statements were accurate, but only because the authors wrote them by hand.</p>
+<h2>4. Comparison against well-regarded perspectives</h2>
+<p>Pick two or three perspective or position papers by established researchers that you admire, ideally in your target venue. For each, note:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Theirs</th>
+<th>Ours</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Length of the main text</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Number of claims in the abstract</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Ratio of argument to evidence</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>How they handle what they do not know</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>What a reader can <em>do</em> after reading</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Tone (confident, curious, defensive?)</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Good starting points for the habits behind such papers: Hamming's <a href="https://www.cs.virginia.edu/~robins/YouAndYourResearch.html">"You and Your Research"</a>, Alon's <a href="https://doi.org/10.1016/j.molcel.2009.09.013">"How to choose a good scientific problem"</a>, Whitesides' <a href="https://doi.org/10.1002/adma.200400767">"Writing a paper"</a>. The question is not "are we as good?" but "what do they do on purpose that we did by accident, or not at all?"</p>
+<h2>5. Optional: blind A/B reading of versions</h2>
+<p>The cleanest test of whether a later version is actually better to read is to give readers two versions without labels and ask which they would rather pick up, and why.</p>
+<ul>
+<li><strong>With people:</strong> ask two to five readers; cheap in tokens, expensive in favours.</li>
+<li><strong>With models:</strong> each comparison is a full read of two papers by a panel. In slugbot_recursive a single six-agent panel cost about a million tokens, so a meaningful A/B set could cost several times the whole loop. Use a different model family from the one that wrote the paper, or it measures self-preference.</li>
+</ul>
+<p>Run it only when the decision matters (for example, which version to submit). Otherwise, note it as future work.</p>
+<hr />
+<h2>Final decision record</h2>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Finding</th>
+<th>Decision (change / keep / note)</th>
+<th>Who decided</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Slop audit</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Claim survival</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Attribution</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Comparison</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>A/B (optional)</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></section><section class="panel" id="tweets"><p class="sans" style="font-size:14px"><a href="https://github.com/CorelliaLab/pipeline_review/blob/main/TWEETS.md">Markdown source</a></p><h1>Tweet thread (draft)</h1>
+<p><em>A draft for the author to edit and post. Suggested media are listed under each post; the figures are in <code>paper/figures/</code>. Character counts are approximate and under 280. The person to tag is the author's call: <code>TODO(author)</code>.</em></p>
+<hr />
+<p><strong>1/7</strong>
+I wrote one robot-swarm idea up three times with an AI collaborator: once to try a format, once from a self-review, and once in a loop that reviewed and revised itself until the gains stopped.</p>
+<p>Then I had it read all three. What did the loop actually improve? 🧵</p>
+<p><em>Media: <code>fig_hero.png</code>. Link: project page.</em></p>
+<p><strong>2/7</strong>
+Claims got truer, not bigger.</p>
+<p>Headline claims that survived review: 0 of 5 in v1, 2 of 7 in v2, 5 of 7 in v3.</p>
+<p>Every review round said the same thing: the numbers were fine, the words around them said more than the numbers did.</p>
+<p><strong>3/7</strong>
+The loop moved evidence, not the idea.</p>
+<p>Pre-registration, held-out seeds, paired tests, and an honest negative (a single robot beats the swarm). But significance scored 6/10 in every round, and one reviewer said Reject every time.</p>
+<p>The question that decides significance is new research, not revision.</p>
+<p><em>Media: <code>fig_scores.png</code>.</em></p>
+<p><strong>4/7</strong>
+AI reviewers were right about facts (99% of 148 re-checked claims held) and wrong about premises: "robot bodies shade the lamp" assumes a lamp in the plane. Mine is overhead.</p>
+<p>Settling premises about the world was my job, not the model's.</p>
+<p><em>Media: <code>fig_reviews.png</code>.</em></p>
+<p><strong>5/7</strong>
+The "AI slop" wasn't in the words. Hedges, "delve", "pivotal", stock phrases: near zero in all three papers.</p>
+<p>They still overclaimed, in plain confident sentences. A style checker would pass them. Re-running the numbers caught them.</p>
+<p><strong>6/7</strong>
+And the format strained: a perspective meant to inspire grew from 10 to 22 pages under review pressure, and the project page kept a tagline the paper had retracted.</p>
+<p>So I wrote a kit: a self-review template v2, meta-skills for the AI, guidance for human authors, and a final-review guide.</p>
+<p><em>Media: <code>fig_ux.png</code>. Link: guides page.</em></p>
+<p><strong>7/7</strong>
+Everything is open: paper, scripts, claim ledger explorer, guides, and a checklist for researcher + AI pairs.</p>
+<p>Caveat: one idea, one model, graded mostly by itself. Outside eyes very welcome.</p>
+<p>TODO(author): tag
+[link]</p></section>
+<script>
+const show = (t) => { document.querySelectorAll(".panel").forEach(p => p.classList.toggle("on", p.id===t));
+  document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.t===t)); };
+document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => { history.replaceState(null, "", "#"+b.dataset.t); show(b.dataset.t); });
+show((location.hash || "#self_review_template_v2").slice(1));
+</script>
+
+<footer>Code: MIT · Paper, guides, figures and text: CC BY 4.0 · Built by <code>tools/build_site.py</code> from the same sources as the paper.
+Page style after the <a href="https://corellialab.github.io/slugbot/">slugbot</a> project pages.</footer>
+</main>
+</body>
+</html>
