@@ -1,0 +1,684 @@
+{
+ "cutoff_utc": "2026-12-03T12:25:00Z",
+ "sources": {
+  "v1": {
+   "name": "slugbot",
+   "commit": "187560486034d2d6a490d80f5d9ceb58ef79ea5c"
+  },
+  "v2": {
+   "name": "slugbot_redux",
+   "commit": "235adba681a7b3879dc8884d4ba3abc5403a3224"
+  },
+  "v3": {
+   "name": "slugbot_recursive",
+   "commit": "005a27266543c77ee86730656b3e37bc204183c9"
+  }
+ },
+ "paper": {
+  "v1": {
+   "title": "Slugbot: A Touch-Only Swarm That Lives Like a Slime Mold",
+   "pages": 10,
+   "body_words": 3278,
+   "sections": 9,
+   "section_titles": [
+    "Introduction",
+    "Related work to spark ideas",
+    "The touch-only robot",
+    "From blob to slug",
+    "The full life cycle",
+    "No central planner",
+    "A buildable starting point",
+    "Limitations and open questions",
+    "Conclusion"
+   ],
+   "bib_entries": 20,
+   "distinct_cited": 20,
+   "figures": 6,
+   "tables": 0,
+   "generated_macros_defined": 0,
+   "generated_macros_used": 0,
+   "abstract_words": 193,
+   "abstract_numbers_generated": 0,
+   "abstract_numbers_literal": 1,
+   "lexical_body": {
+    "words": 3278,
+    "sentences": 153,
+    "mean_sentence_words": 21.4,
+    "hedges_per_1k": 2.75,
+    "boosters_per_1k": 0.31,
+    "ai_tells_per_1k": 0.31,
+    "generic_phrases": 0,
+    "absolutes_per_1k": 13.42,
+    "anchored_sentence_share": 0.379,
+    "top_boosters": [
+     "key"
+    ],
+    "top_ai_tells": [
+     "harness"
+    ]
+   },
+   "lexical_abstract": {
+    "words": 193,
+    "sentences": 6,
+    "mean_sentence_words": 32.2,
+    "hedges_per_1k": 0.0,
+    "boosters_per_1k": 0.0,
+    "ai_tells_per_1k": 0.0,
+    "generic_phrases": 0,
+    "absolutes_per_1k": 20.73,
+    "anchored_sentence_share": 0.167,
+    "top_boosters": [],
+    "top_ai_tells": []
+   }
+  },
+  "v2": {
+   "title": "Slugbot v2: A Touch-First Swarm That Starves, Relays and Migrates Like a Slime Mold",
+   "pages": 15,
+   "body_words": 5006,
+   "sections": 10,
+   "section_titles": [
+    "Introduction",
+    "Related work to spark ideas",
+    "The robot and its sensing contract",
+    "From blob to slug",
+    "A life cycle in the right order",
+    "No central planner",
+    "Does the life cycle work?",
+    "A buildable starting point",
+    "Limitations and open questions",
+    "Conclusion"
+   ],
+   "bib_entries": 27,
+   "distinct_cited": 27,
+   "figures": 7,
+   "tables": 6,
+   "generated_macros_defined": 100,
+   "generated_macros_used": 61,
+   "abstract_words": 267,
+   "abstract_numbers_generated": 5,
+   "abstract_numbers_literal": 3,
+   "lexical_body": {
+    "words": 5006,
+    "sentences": 222,
+    "mean_sentence_words": 22.5,
+    "hedges_per_1k": 3.4,
+    "boosters_per_1k": 0.4,
+    "ai_tells_per_1k": 0.2,
+    "generic_phrases": 0,
+    "absolutes_per_1k": 14.18,
+    "anchored_sentence_share": 0.5,
+    "top_boosters": [
+     "clearly",
+     "key"
+    ],
+    "top_ai_tells": [
+     "harness"
+    ]
+   },
+   "lexical_abstract": {
+    "words": 267,
+    "sentences": 10,
+    "mean_sentence_words": 26.7,
+    "hedges_per_1k": 0.0,
+    "boosters_per_1k": 0.0,
+    "ai_tells_per_1k": 0.0,
+    "generic_phrases": 0,
+    "absolutes_per_1k": 26.22,
+    "anchored_sentence_share": 0.4,
+    "top_boosters": [],
+    "top_ai_tells": []
+   }
+  },
+  "v3": {
+   "title": "Slugbot: Body Maps Gossiped Along Contacts Steer a Robot Swarm Through a Slime-Mold Life Cycle",
+   "pages": 22,
+   "body_words": 7920,
+   "sections": 10,
+   "section_titles": [
+    "Introduction",
+    "Related work to spark ideas",
+    "The robot and its sensing contract",
+    "From blob to slug",
+    "A life cycle in the right order",
+    "No central planner",
+    "Does the life cycle work, and do the maps matter?",
+    "A buildable starting point",
+    "Limitations and open questions",
+    "Conclusion"
+   ],
+   "bib_entries": 40,
+   "distinct_cited": 40,
+   "figures": 6,
+   "tables": 21,
+   "generated_macros_defined": 697,
+   "generated_macros_used": 176,
+   "abstract_words": 323,
+   "abstract_numbers_generated": 8,
+   "abstract_numbers_literal": 5,
+   "lexical_body": {
+    "words": 7920,
+    "sentences": 331,
+    "mean_sentence_words": 23.9,
+    "hedges_per_1k": 2.27,
+    "boosters_per_1k": 0.25,
+    "ai_tells_per_1k": 0.13,
+    "generic_phrases": 0,
+    "absolutes_per_1k": 16.04,
+    "anchored_sentence_share": 0.538,
+    "top_boosters": [
+     "key"
+    ],
+    "top_ai_tells": [
+     "harness"
+    ]
+   },
+   "lexical_abstract": {
+    "words": 323,
+    "sentences": 13,
+    "mean_sentence_words": 24.8,
+    "hedges_per_1k": 0.0,
+    "boosters_per_1k": 0.0,
+    "ai_tells_per_1k": 0.0,
+    "generic_phrases": 0,
+    "absolutes_per_1k": 27.86,
+    "anchored_sentence_share": 0.231,
+    "top_boosters": [],
+    "top_ai_tells": []
+   }
+  }
+ },
+ "repo": {
+  "v1": {
+   "files": 64,
+   "sims": 3,
+   "results_json_kb": 12,
+   "result_files": 3,
+   "tests": 0,
+   "workflows": 2,
+   "commits": 24,
+   "commit_authors": {
+    "Claude": 24
+   },
+   "first_commit": "2026-11-28T18:34:22-05:00",
+   "last_commit": "2026-12-02T08:37:14-05:00",
+   "span_hours": 86.0,
+   "has_prereg": false,
+   "has_meta_review": false
+  },
+  "v2": {
+   "files": 87,
+   "sims": 4,
+   "results_json_kb": 195,
+   "result_files": 5,
+   "tests": 2,
+   "workflows": 3,
+   "commits": 3,
+   "commit_authors": {
+    "CorelliaLab": 2,
+    "Claude": 1
+   },
+   "first_commit": "2026-12-02T13:43:51+00:00",
+   "last_commit": "2026-12-02T15:48:34+00:00",
+   "span_hours": 2.1,
+   "has_prereg": false,
+   "has_meta_review": false
+  },
+  "v3": {
+   "files": 152,
+   "sims": 4,
+   "results_json_kb": 1382,
+   "result_files": 9,
+   "tests": 2,
+   "workflows": 3,
+   "commits": 13,
+   "commit_authors": {
+    "Claude": 13
+   },
+   "first_commit": "2026-12-02T16:03:49+00:00",
+   "last_commit": "2026-12-03T12:10:15+00:00",
+   "span_hours": 20.1,
+   "has_prereg": true,
+   "has_meta_review": true
+  }
+ },
+ "reviews": [
+  {
+   "id": "r_v1",
+   "label": "v1 review",
+   "version": "v1",
+   "review_words": 16660,
+   "recommendations": {
+    "01-advisor": "Major",
+    "02-reviewer-two": "Reject",
+    "03-champion": "Minor",
+    "04-builder": "Major",
+    "05-naturalist": "Minor",
+    "06-postdoc-meta": "Major"
+   },
+   "postdoc_audit": {
+    "confirmed": 22,
+    "unverified": 4,
+    "partly": 1
+   }
+  },
+  {
+   "id": "r_v2",
+   "label": "v2 review",
+   "version": "v2",
+   "review_words": 14872,
+   "recommendations": {
+    "01-advisor": "Major",
+    "02-reviewer-two": "Reject",
+    "03-champion": "Minor",
+    "04-builder": "Major",
+    "05-naturalist": "Minor",
+    "06-postdoc-meta": "Major"
+   },
+   "postdoc_audit": {
+    "confirmed": 18,
+    "unverified": 3,
+    "partly": 5
+   }
+  },
+  {
+   "id": "it00",
+   "label": "iter 00 (v2 rescored)",
+   "version": "v2",
+   "review_words": 14612,
+   "recommendations": {
+    "01-advisor": "Major",
+    "02-reviewer-two": "Reject",
+    "03-champion": "Major",
+    "04-builder": "Major",
+    "05-naturalist": "Major",
+    "06-postdoc-meta": "Major"
+   },
+   "postdoc_audit": {
+    "confirmed": 31,
+    "unverified": 4,
+    "refuted": 1,
+    "partly": 1
+   }
+  },
+  {
+   "id": "it01",
+   "label": "iter 01",
+   "version": "v3",
+   "review_words": 13751,
+   "recommendations": {
+    "01-advisor": "Major",
+    "02-reviewer-two": "Reject",
+    "03-champion": "Minor",
+    "04-builder": "Major",
+    "05-naturalist": "Major",
+    "06-postdoc-meta": "Major"
+   },
+   "postdoc_audit": {
+    "confirmed": 21
+   }
+  },
+  {
+   "id": "it02",
+   "label": "iter 02",
+   "version": "v3",
+   "review_words": 14047,
+   "recommendations": {
+    "01-advisor": "Major",
+    "02-reviewer-two": "Reject",
+    "03-champion": "Minor",
+    "04-builder": "Major",
+    "05-naturalist": "Major",
+    "06-postdoc-meta": "Major"
+   },
+   "postdoc_audit": {
+    "confirmed": 20,
+    "partly": 2,
+    "unverified": 2,
+    "refuted": 1
+   }
+  },
+  {
+   "id": "it03",
+   "label": "iter 03",
+   "version": "v3",
+   "review_words": 13955,
+   "recommendations": {
+    "01-advisor": "Major",
+    "02-reviewer-two": "Reject",
+    "03-champion": "Minor",
+    "04-builder": "Major",
+    "05-naturalist": "Minor",
+    "06-postdoc-meta": "Major"
+   },
+   "postdoc_audit": {
+    "confirmed": 24,
+    "partly": 1
+   }
+  }
+ ],
+ "responses": {
+  "v2 answers v1 review": {
+   "done": 11,
+   "partly": 2,
+   "declined": 2
+  },
+  "iter 01 answers iter 00": {
+   "done": 12,
+   "not done": 1
+  },
+  "iter 02 answers iter 01": {
+   "done": 12,
+   "partly": 1,
+   "not done": 1
+  },
+  "iter 03 answers iter 02": {
+   "done": 6,
+   "not done": 4,
+   "partly": 3
+  }
+ },
+ "scores": {
+  "iterations": [
+   {
+    "iter": 0,
+    "final": {
+     "A1": 5.0,
+     "A2": 5.0,
+     "R1": 5.0,
+     "R2": 4.0,
+     "C1": 6.0,
+     "C2": 6.0,
+     "B1": 5.0,
+     "B2": 6.0,
+     "N1": 7.0,
+     "N2": 5.0,
+     "P1": 4.0,
+     "P2": 8.0
+    },
+    "raw": {
+     "A1": 5.0,
+     "A2": 5.0,
+     "R1": 5.0,
+     "R2": 4.0,
+     "C1": 6.0,
+     "C2": 6.0,
+     "B1": 5.0,
+     "B2": 6.0,
+     "N1": 7.0,
+     "N2": 5.0,
+     "P1": 4.0,
+     "P2": 8.0
+    },
+    "rollup": 5.5,
+    "cost": "",
+    "recommendations": {
+     "Advisor": "Major revision",
+     "Reviewer 2": "Reject",
+     "Champion": "Major revision",
+     "Builder": "Major revision",
+     "Naturalist": "Major revision",
+     "Postdoc": "Major revision"
+    },
+    "venues": {
+     "Frontiers in Robotics and AI (perspective)": [
+      "roll-up 5.50 < 6.5",
+      "below floor 5: R2, P1",
+      "a Reject recommendation"
+     ],
+     "ANTS / DARS (full paper)": [
+      "roll-up 5.50 < 7.5",
+      "below floor 6: A1, A2, R1, R2, B1, N2, P1",
+      "core < 7: A1, A2, R1, R2",
+      "a Reject recommendation"
+     ]
+    }
+   },
+   {
+    "iter": 1,
+    "final": {
+     "A1": 6.0,
+     "A2": 7.0,
+     "R1": 4.0,
+     "R2": 5.0,
+     "C1": 6.0,
+     "C2": 7.0,
+     "B1": 6.0,
+     "B2": 5.0,
+     "N1": 7.0,
+     "N2": 5.0,
+     "P1": 6.0,
+     "P2": 7.0
+    },
+    "raw": {
+     "A1": 6.0,
+     "A2": 7.0,
+     "R1": 4.0,
+     "R2": 5.0,
+     "C1": 7.0,
+     "C2": 7.0,
+     "B1": 6.0,
+     "B2": 5.0,
+     "N1": 7.0,
+     "N2": 5.0,
+     "P1": 6.0,
+     "P2": 7.0
+    },
+    "rollup": 5.917,
+    "cost": "5 reviewers + postdoc, ~0.8M subagent tokens, ~1.5 h wall; sweeps ~3 h on 4 cores",
+    "recommendations": {
+     "Advisor": "Major revision",
+     "Reviewer 2": "Reject",
+     "Champion": "Minor revision",
+     "Builder": "Major revision",
+     "Naturalist": "Major revision",
+     "Postdoc": "Major revision"
+    },
+    "venues": {
+     "Frontiers in Robotics and AI (perspective)": [
+      "roll-up 5.92 < 6.5",
+      "below floor 5: R1",
+      "a Reject recommendation"
+     ],
+     "ANTS / DARS (full paper)": [
+      "roll-up 5.92 < 7.5",
+      "below floor 6: R1, R2, B2, N2",
+      "core < 7: A1, R1, R2",
+      "a Reject recommendation"
+     ]
+    }
+   },
+   {
+    "iter": 2,
+    "final": {
+     "A1": 7.0,
+     "A2": 6.0,
+     "R1": 4.0,
+     "R2": 5.0,
+     "C1": 6.0,
+     "C2": 6.0,
+     "B1": 6.0,
+     "B2": 5.0,
+     "N1": 7.0,
+     "N2": 6.0,
+     "P1": 7.0,
+     "P2": 8.0
+    },
+    "raw": {
+     "A1": 7.0,
+     "A2": 6.0,
+     "R1": 4.0,
+     "R2": 5.0,
+     "C1": 7.0,
+     "C2": 6.0,
+     "B1": 6.0,
+     "B2": 5.0,
+     "N1": 7.0,
+     "N2": 6.0,
+     "P1": 7.0,
+     "P2": 8.0
+    },
+    "rollup": 6.083,
+    "cost": "5 reviewers + postdoc, ~0.9M subagent tokens; ~920 life-cycle runs (~2.5 h on 4 cores, three container restarts)",
+    "recommendations": {
+     "Advisor": "Major revision",
+     "Reviewer 2": "Reject",
+     "Champion": "Minor revision",
+     "Builder": "Major revision",
+     "Naturalist": "Major revision",
+     "Postdoc": "Major revision"
+    },
+    "venues": {
+     "Frontiers in Robotics and AI (perspective)": [
+      "roll-up 6.08 < 6.5",
+      "below floor 5: R1",
+      "a Reject recommendation"
+     ],
+     "ANTS / DARS (full paper)": [
+      "roll-up 6.08 < 7.5",
+      "below floor 6: R1, R2, B2",
+      "core < 7: A2, R1, R2",
+      "a Reject recommendation"
+     ]
+    }
+   },
+   {
+    "iter": 3,
+    "final": {
+     "A1": 6.0,
+     "A2": 7.0,
+     "R1": 5.0,
+     "R2": 5.0,
+     "C1": 6.0,
+     "C2": 6.0,
+     "B1": 6.0,
+     "B2": 5.0,
+     "N1": 7.0,
+     "N2": 7.0,
+     "P1": 6.0,
+     "P2": 8.0
+    },
+    "raw": {
+     "A1": 6.0,
+     "A2": 7.0,
+     "R1": 5.0,
+     "R2": 5.0,
+     "C1": 6.0,
+     "C2": 6.0,
+     "B1": 7.0,
+     "B2": 5.0,
+     "N1": 7.0,
+     "N2": 7.0,
+     "P1": 6.0,
+     "P2": 8.0
+    },
+    "rollup": 6.167,
+    "cost": "5 reviewers + postdoc; ~1100 sim runs incl. held-out and dim controls",
+    "recommendations": {
+     "Advisor": "Major revision",
+     "Reviewer 2": "Reject",
+     "Champion": "Minor revision",
+     "Builder": "Major revision",
+     "Naturalist": "Minor revision",
+     "Postdoc": "Major revision"
+    },
+    "venues": {
+     "Frontiers in Robotics and AI (perspective)": [
+      "roll-up 6.17 < 6.5",
+      "a Reject recommendation"
+     ],
+     "ANTS / DARS (full paper)": [
+      "roll-up 6.17 < 7.5",
+      "below floor 6: R1, R2, B2",
+      "core < 7: A1, R1, R2",
+      "a Reject recommendation"
+     ]
+    }
+   }
+  ],
+  "old_scale_means": {
+   "Soundness": {
+    "v1": 3.0,
+    "v2": 2.8
+   },
+   "Significance / potential": {
+    "v1": 3.6,
+    "v2": 3.6
+   },
+   "Clarity": {
+    "v1": 3.8,
+    "v2": 4.0
+   },
+   "Reproducibility & hand-off": {
+    "v1": 4.2,
+    "v2": 4.4
+   },
+   "Fidelity to the inspiration": {
+    "v1": 3.0,
+    "v2": 3.0
+   },
+   "Practicality / buildability": {
+    "v1": 3.0,
+    "v2": 2.75
+   }
+  }
+ },
+ "promise_check_v3": {
+  "from physical contact alone": {
+   "paper_hits": 1,
+   "site_hits": 1
+  },
+  "hardware-honest": {
+   "paper_hits": 1,
+   "site_hits": 0
+  },
+  "senses collectively": {
+   "paper_hits": 0,
+   "site_hits": 0
+  },
+  "sense the gradient collectively": {
+   "paper_hits": 1,
+   "site_hits": 0
+  },
+  "only from contact": {
+   "paper_hits": 0,
+   "site_hits": 2
+  },
+  "by contact alone": {
+   "paper_hits": 1,
+   "site_hits": 0
+  },
+  "Built from Contact": {
+   "paper_hits": 0,
+   "site_hits": 3
+  },
+  "nothing but contact": {
+   "paper_hits": 0,
+   "site_hits": 1
+  }
+ },
+ "site_drift": {
+  "v1": {
+   "paper_title": "Slugbot: A Touch-Only Swarm That Lives Like a Slime Mold",
+   "site_h1": "Slugbot: A Touch-Only Swarm That Lives Like a Slime Mold",
+   "titles_match": true,
+   "title_word_overlap": 1.0
+  },
+  "v2": {
+   "paper_title": "Slugbot v2: A Touch-First Swarm That Starves, Relays and Migrates Like a Slime Mold",
+   "site_h1": "Slugbot v2: A Touch-First Swarm That Starves, Relays and Migrates Like a Slime Mold",
+   "titles_match": true,
+   "title_word_overlap": 1.0
+  },
+  "v3": {
+   "paper_title": "Slugbot: Body Maps Gossiped Along Contacts Steer a Robot Swarm Through a Slime-Mold Life Cycle",
+   "site_h1": "Slugbot: Body Maps Built from Contact Steer a Robot Swarm Through a Slime-Mold Life Cycle",
+   "titles_match": false,
+   "title_word_overlap": 0.67
+  }
+ },
+ "totals": {
+  "paper_body_words_all_versions": 16204,
+  "review_words_all_rounds": 87897,
+  "review_to_paper_word_ratio": 5.4
+ }
+}

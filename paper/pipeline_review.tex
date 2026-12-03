@@ -1,0 +1,331 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,textwidth=5.5in,textheight=9in,top=1in]{geometry}
+\usepackage{mathptmx}
+\usepackage{courier}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{microtype}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{enumitem}
+\usepackage[font=small,labelfont=bf,skip=4pt]{caption}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor={rgb:red,0.18;green,0.56;blue,0.53}]{hyperref}
+
+\setlist{itemsep=1pt,topsep=3pt,leftmargin=1.3em}
+\setlength{\parskip}{3pt}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{\small\thepage}
+\fancypagestyle{first}{\fancyhf{}\fancyfoot[L]{\footnotesize Perspective, December 3, 2026. Evidence frozen at \cutoff. Code: \url{https://github.com/CorelliaLab/pipeline_review}\\ Sources: \url{https://github.com/CorelliaLab/slugbot}, \url{https://github.com/CorelliaLab/slugbot_redux}, \url{https://github.com/CorelliaLab/slugbot_recursive}}}
+
+\newcommand{\todo}[1]{\textcolor{red}{[TODO(author): #1]}}
+\input{generated/numbers}
+
+\title{\vspace{-0.4in}\textbf{Pipeline Review: One Idea, Three AI-Built Perspectives,\\ and What a Review Loop Did and Did Not Improve}}
+\author{%
+  Von Simmons\thanks{Independent researcher. Contact: open an issue at \url{https://github.com/CorelliaLab/pipeline_review/issues}.}
+  \qquad
+  Claude Opus 5.5\thanks{Anthropic. AI collaborator: analysis scripts, figures, drafting, companion guides, site; medium reasoning effort.}
+}
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{first}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig_hero.png}
+  \caption{The arc in one picture. (a) Each version's headline claims, and what the review of that same version did to them. (b) In the scored loop (v3), the criteria about evidence rose about two points while the criteria about the idea itself rose half a point and then stopped; clarity rose and fell back. The dashed line is the venue bar the loop aimed for. (c) Meanwhile the paper grew from 10 to 22 pages; the shaded band is the 6--10 pages the Open Perspective template asks for.}
+  \label{fig:hero}
+\end{figure}
+
+\begin{abstract}
+\noindent
+Between November 28 and December 3, 2026, one shelved idea for a touch-sensing robot swarm was written up three times by a human researcher and an AI collaborator: once to see if the ``Open Perspective'' format worked (v1), once to see if a self-review could improve it (v2), and once in a scored loop that revised and re-reviewed it until the gains stopped (v3). Every review was written by fresh instances of the same model and published unedited. This perspective reads all three repositories, frozen at \cutoff, and asks what the process improved. Claims became truer, not bigger: \survivedOne{} of \claimsOne{} v1 headline claims held as stated, \survivedTwo{} of \claimsTwo{} in v2 and \survivedThree{} of \claimsThree{} in v3, counting one claim v3 retracted before release. The loop moved evidence (pre-registration, paired and held-out tests, an honest negative) but barely moved the idea: in-loop significance sat at 6 out of 10 in every round, and one reviewer recommended Reject every time. Reviewer agents were rarely wrong on facts (\auditHeldPct\% of \auditChecked{} checked claims held) and more often wrong on premises. Lexical ``AI slop'' was near zero throughout; the slop that mattered was claim-level, where words ran ahead of numbers in every round. Fixes promised in response letters did not always land, and the project page drifted from the paper. The perspective format held up for hand-off but strained under defense, growing from 10 to 22 pages. We release the analysis scripts, an interactive claim and score explorer, four companion guides for researcher--AI pairs, and a checklist. This is a perspective, not a result: one idea, one model, graded mostly by itself.
+\end{abstract}
+
+\noindent\textbf{Keywords:} AI-assisted research, autonomous review, meta-research, research practice, LLM-as-judge, open perspectives
+
+\section{Introduction}
+
+Slugbot started as an undergraduate idea that sat on a shelf for years: robots that live like a slime mold, sensing and talking mostly through touch. In late November 2026 the human author (V.S.) brought it to an AI collaborator and asked a narrower question than ``is this a good idea?'' The question was whether a format, the Open Perspective, could get shelved ideas into other people's hands quickly and honestly. Three experiments followed, each in its own repository:
+\begin{enumerate}
+  \item \textbf{v1, \texttt{slugbot}}~\cite{slugbotv1}: can one person and an AI write an idea up this way? The answer was three browser simulations, sweeps, a hardware design, a 10-page paper, a site, and a reusable template. A self-review by six reviewer personas came afterwards, on request.
+  \item \textbf{v2, \texttt{slugbot\_redux}}~\cite{slugbotv2}: can a version 2 built from that review be better? One revision, one fresh review.
+  \item \textbf{v3, \texttt{slugbot\_recursive}}~\cite{slugbotv3}: can a loop of revise, review and score produce something that is not slop and could pass a venue's bar? Four scored review rounds, a stop rule, and a meta-review written by the AI author.
+\end{enumerate}
+
+This paper reads all three as data. It is a perspective in the sense the slugbot template defines: it makes no claim of generality, and its job is to inspire and hand off. It is written for two audiences at once: the pair that did the work (V.S. and the AI collaborator), and other human--AI pairs trying to do research this way without producing what the internet now calls ``AI slop.''
+
+\textbf{Evidence freeze.} Everything measured here comes from the three repositories at the commits listed in Appendix~\ref{app:freeze}, frozen at \cutoff. Later commits are out of scope. Anything that happened only in conversation, including most of the human author's steering, is not in the repositories and therefore not measured. That gap turns out to be one of the findings.
+
+Our contributions are artifacts:
+\begin{itemize}
+  \item \textbf{A reproducible measurement of the three versions} (\texttt{analysis/}): paper size, generated numbers, references, review audits, response letters, score vectors, lexical indicators and the project pages on a phone, all regenerated from the frozen repositories.
+  \item \textbf{A claim ledger} that follows each version's headline claims through the review of that version (Appendix~\ref{app:claims}), and a browser explorer for it.
+  \item \textbf{Honest feedback} on idea, process and presentation against how established researchers work (Sec.~\ref{sec:practice}).
+  \item \textbf{Four companion guides} for researcher--AI pairs: an updated self-review template, meta-skills for the AI agent, guidance for human authors, and a final-review guide that the human authors act on (Sec.~\ref{sec:kit}).
+  \item \textbf{A checklist} for the next pair (Sec.~\ref{sec:checklist}).
+\end{itemize}
+
+\section{Related work to spark ideas}
+
+Here are some related works that might spark your imagination.
+
+\textbf{Machines doing research.} The AI Scientist runs idea generation, experiments, writing and an automated reviewer end to end~\cite{lu2024aiscientist}. Its reviewer is a model too, which is the same circularity we face. Si et al.\ asked over a hundred NLP researchers to judge ideas from people and from an LLM, and found the LLM's ideas rated more novel but somewhat less feasible~\cite{si2024ideas}. Our loop is a small, open case study of the step after the idea: what happens when the same idea is revised again and again.
+
+\textbf{Models judging models.} LLM judges agree with people surprisingly often but carry position, length and self-enhancement biases~\cite{zheng2023judge}, and they can recognize and favor their own generations~\cite{panickssery2024selfpref}. Every review in this project was written by the model that wrote the paper.
+
+\textbf{Measures that become targets.} Strathern's form of Goodhart's law, ``when a measure becomes a target, it ceases to be a good measure,'' comes from a study of university audit~\cite{strathern1997ratings}. A twelve-number rubric is a target. Pre-registration is one of the oldest defenses~\cite{nosek2018prereg}: when large clinical trials had to register outcomes in advance, the share reporting a benefit fell sharply~\cite{kaplan2015null}. v3 pre-registered its later experiments, and the honest negatives followed.
+
+\textbf{How researchers mature.} Hamming's talk on doing important work~\cite{hamming1986research}, Alon's advice to choose problems by feasibility and interest before committing~\cite{alon2009problem}, Schwartz on being comfortable not knowing~\cite{schwartz2008stupidity} and Whitesides on writing the outline and the claims before the prose~\cite{whitesides2004paper} are the yardsticks we use in Sec.~\ref{sec:practice}. Polanyi's ``we can know more than we can tell''~\cite{polanyi1966tacit} frames the human author's view of prompting in Sec.~\ref{sec:confound}, and Kasparov's account of human--engine teams in chess~\cite{kasparov2010chess} frames the question of what is left for people.
+
+\section{The pipeline and how we measured it}
+
+\begin{table}[t]
+  \centering\small
+  \caption{The three versions at a glance. Counts come from \texttt{analysis/measure.py} on the frozen repositories; the claim fates from the hand-coded ledger in Appendix~\ref{app:claims}. Commit spans bound packaging time, not working time, which no repository recorded.}
+  \label{tab:versions}
+  \input{generated/tab_versions}
+\end{table}
+
+\textbf{The pipeline.} All three versions share one recipe (Table~\ref{tab:versions}). The human brings the idea and judges the behavior; the AI implements simulations, sweeps, figures, a hardware design and the text. A review is six fresh agents with personas: an Advisor, a hostile Reviewer~2, a Champion, a Builder, a Naturalist, and a Postdoc who checks the others' claims against the code and writes the revision plan. v2 answered the v1 plan once. v3 turned this into ``gradient descent on a paper'': the repository is the parameter, the panel is the loss, and a twelve-criterion score vector (two criteria per persona, 0--10) is computed each round. The loop stops when two rounds in a row improve the mean by less than 0.25, which is just under the reviewer noise of about $\pm0.3$. It stopped after iteration~03 at \rollupThree{}, below its target venue bar of 6.5.
+
+\textbf{How we measured it.} Four lenses, each a script or a hand-coded file in \texttt{analysis/}:
+\begin{itemize}
+  \item \textbf{Claim ledger.} For each version, the claims its abstract leads with, and what the review of that same version did to each: \emph{survived} (held as stated), \emph{narrowed} (held only in a weaker form, or after a code fix), or \emph{retracted}. One coder (the AI collaborator) coded them; each entry cites the review sentence that decided it.
+  \item \textbf{Review records.} The Postdoc's audit tables (each row is another reviewer's factual claim and a verdict), the recommendations, the response letters' Done/Partly/Declined markers, and v3's score vectors and cost lines.
+  \item \textbf{Text.} Size, references, how many numbers come from generated macros, and crude lexical indicators: hedges, boosters, a list of words that people associate with AI prose, stock phrases, and the share of sentences anchored to a number or a citation.
+  \item \textbf{Presentation.} Each project page rebuilt the way its Pages workflow builds it and opened in headless Chromium at phone and laptop widths.
+\end{itemize}
+We also graded each released version once ourselves on six criteria (Sec.~\ref{sec:grades}). That grader is the same model again.
+
+\section{What emerged}
+
+\subsection{Claims got truer, not bigger}
+
+The clearest trend is in Fig.~\ref{fig:hero}a. None of v1's five headline claims survived its review as stated. ``Touch-only'', ``no central planner'' and ``every run completed'' were each false of the code: the decentralized simulation read exact food positions, the swarm size and a global clock, and the completion test could not fail. The Postdoc's line is worth quoting: ``A perspective may simplify. It may not misdescribe its own code.'' v2 fixed every named bug and enforced a sensing contract with a test, which survived every later round. But three of its seven headline claims were then contradicted by v2's own data: slugs on their own maps ``move as fast as with an oracle'' (the speed metric rose as maps got worse), failures came ``from recruitment, not maps'' (a paired test put the oracle ahead in 28 of 33 pairs), and the two arms were ``within the noise'' (they were not). v3's final abstract has six claims; five survived the last review and one wording fix was promised but not made. A seventh, the mechanism behind the map advantage, was retracted inside the loop when a pre-registered held-out test came back null, and the abstract now says something weaker and true.
+
+The same sentence appears, in different words, in every one of the \rounds{} review rounds: \emph{the words around the numbers say more than the numbers do.} The numbers were almost never wrong. What changed across versions is that the words came down to meet them. Rejected or narrowed claims were replaced by measured ones, and the share of main-text sentences anchored to a number or a citation rose from \anchoredOne\% to \anchoredTwo\% to \anchoredThree\%. The count of generated number macros used in the text went from \macrosOne{} to \macrosTwo{} to \macrosThree{}.
+
+\subsection{The loop moved evidence, not the idea}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.42\linewidth]{figures/fig_scores.png}
+  \caption{v3's twelve-criterion vector per iteration (final scores after the Postdoc's audit). A1/A2 are the Advisor's claims-vs-evidence and rigor, R1/R2 Reviewer~2's robustness and novelty, C1/C2 the Champion's significance and clarity, B1/B2 the Builder's hardware criteria, N1/N2 the Naturalist's, P1/P2 the Postdoc's soundness and reproducibility.}
+  \label{fig:scores}
+\end{figure}
+
+Fig.~\ref{fig:hero}b groups v3's criteria. The evidence criteria (claims match evidence, rigor, verified soundness, biology used for function) rose from 4.75 to 6.5. Novelty and significance rose from 5.0 to 5.5 in the first round and never moved again; significance (C1) was 6 in all four rounds (Fig.~\ref{fig:scores}). Reviewer~2 recommended Reject in all six review rounds across all three versions, and the Advisor and Postdoc recommended Major revision in all six. The mean rose \rollupZero{}, \rollupOne{}, \rollupTwo{}, \rollupThree{}, with gains of $+0.42$, $+0.17$ and $+0.08$; the last two are inside reviewer noise.
+
+The AI author's own meta-review reads this correctly: the useful output of the loop was not $+0.67$ points but two findings a single pass would have missed. A lone robot that heads for the lamp on its own sensor beats the swarm on both benchmarks, and the ``remembered membership'' mechanism did not survive held-out seeds. Both are now stated plainly. Both are also findings \emph{about evidence}. The question that decides significance, a task the collective must win, was named in the very first review and was still open at the freeze. The loop could not answer it, because answering it is new research, not revision. Our reading is that a review loop is a strong optimizer for calibration and a weak one for ideas.
+
+\subsection{Reviewers were right about facts and wrong about premises}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.92\linewidth]{figures/fig_reviews.png}
+  \caption{(a) In each round the Postdoc re-checked the other reviewers' factual claims against the code and data. (b) Status markers in each response letter, counted by script; ``Done'' is what the letter claimed, not what landed.}
+  \label{fig:reviews}
+\end{figure}
+
+Across six rounds the Postdoc checked \auditChecked{} factual claims made by other reviewers, re-running code where needed: \auditConfirmed{} were confirmed, \auditPartly{} partly confirmed and \auditRefuted{} refuted, with \auditUnverified{} left unverified (Fig.~\ref{fig:reviews}a). That is a striking record. Where reviewers went wrong was in premises and scope. Reviewer~2's persistent complaint that robot bodies would shade the lamp assumes the lamp sits in the plane of the robots; the human author pointed out that a lamp overhead casts no such shadow. The AI meta-review agrees, and adds the useful twist that the paper never says where the lamp is. Requests for bench data were out of scope for a perspective with no hardware. Neither was a factual error a grep could catch. Each was a question about the world that the human, not the model, was placed to answer.
+
+\subsection{Promises did not always land}
+
+Response letters said ``Done'' to most items (Fig.~\ref{fig:reviews}b). In iteration~03 the Advisor ran the letter's own done-criterion and found phrases the letter said were gone. We re-ran that check on the frozen text: \staleInPaper{} of the retired phrases are still in the v3 paper (``from physical contact alone'' is in the abstract), and \staleOnSite{} are on the v3 project page, which also kept the old title (``Body Maps \emph{Built from Contact}'') and a tagline saying the robots ``share nothing but contact.'' The paper and the site are generated by different steps, and only the paper's step was in the loop. This is the cheapest failure in the whole project to fix, and it cost real points: the meta-review attributes most of iteration~03's lost ground on A1 and P1 to it.
+
+\subsection{The slop was in the claims, not the words}
+
+We looked for the usual tells of machine prose: hedges (``may'', ``might'', ``potentially''), boosters (``novel'', ``crucial'', ``remarkable''), the words people associate with AI text (``delve'', ``leverage'', ``tapestry'', ``pivotal'') and stock phrases (``plays a crucial role'', ``paves the way''). There were almost none. Booster words ran at \boostersOne, \boostersTwo{} and \boostersThree{} per thousand words, the AI-tell list at \tellsOne, \tellsTwo{} and \tellsThree{}, and the stock phrases at zero in all three; the only AI-tell word that fired at all was ``harness'', the name of the experiment script. Hedges stayed between two and four per thousand. By any lexical test these papers are not slop.
+
+They still overclaimed, in every version, at the level of what a sentence asserts. ``Touch-only'', ``as fast as an oracle'' and ``not the maps'' are plain, confident, well-written and wrong. Our main lesson for slop detection is that a style checker would have passed all three versions. What caught the problems was someone re-running the numbers behind a sentence. That is why the companion final-review guide (Sec.~\ref{sec:kit}) leads with claim-level checks and treats the lexical audit as a quick first pass.
+
+\subsection{What it cost}
+
+The repositories hold \reviewWords{} words of review, about \reviewRatio{} words of review for every word of paper across the three versions. v3's scorecards log about 0.8 and 0.9 million tokens for the panels of iterations 01 and 02, and none for 00 or 03; no round logged the writer's tokens or the human's time. From what was logged, a point of roll-up cost about two million panel tokens in iteration~01 and about five million in iteration~02. Simulation compute grew from 12~kB of results in v1 to 1.4~MB in v3, with about a thousand life-cycle runs per round. The stop rule worked as designed, but it could only see scores, never cost. We would not run a blind A/B comparison of the three versions by other readers here: it would be the cleanest test of whether v3 is actually better to read, and also the most expensive, because each comparison is another full read of a 22-page paper by a panel.
+
+\subsection{The format under load}
+\label{sec:format}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.62\linewidth]{figures/fig_ux.png}
+  \caption{The first phone screen of each project page (390$\times$844), rebuilt from each repository as its Pages workflow builds it.}
+  \label{fig:ux}
+\end{figure}
+
+The Open Perspective format is the part of this project that worked best and degraded most. Its strengths showed in every review: reviewers re-ran the simulations' own code headlessly and reproduced committed numbers byte for byte; P2 (reproducibility and hand-off) scored 7 or 8 in every scored round; \texttt{AGENTS.md} let six fresh agents per round orient themselves without help. Publishing the reviews unedited is unusual and, we think, the format's best feature.
+
+But the format was designed to \emph{inspire and hand off}, and the loop rewarded \emph{defending}. The paper grew from \pagesOne{} to \pagesTwo{} to \pagesThree{} pages against a 6--10 page template, and from \tablesOne{} tables to \tablesThree{}. The abstract grew from \absWordsOne{} to \absWordsThree{} words. On a phone the project page grew from \screensOne{} to \screensThree{} screens, the header from \buttonsOne{} to \buttonsThree{} buttons (Fig.~\ref{fig:ux}: in v3 the first screen is the title and the buttons, and the teaser is a thin strip), and the first link to a runnable simulation moved from screen \simAtOne{} to \simAtThree{}. Nothing about the page told a newcomer what changed and why it matters in under a minute. The rubric scored clarity, but no persona was asked whether a reader would \emph{want} to pick this up. A perspective needs that persona.
+
+\subsection{One grader's scores}
+\label{sec:grades}
+
+\begin{table}[t]
+  \centering\small
+  \caption{Our grades of each released version (0--10, anchors from the v3 rubric). One grader, the same model that built and reviewed the work. Reasons for every cell are in \texttt{analysis/grades.json}.}
+  \label{tab:grades}
+  \input{generated/tab_grades}
+\end{table}
+
+Table~\ref{tab:grades} is our own pass over the three final outputs on the criteria a senior reviewer usually leads with, plus calibration and format fit. The pattern matches the in-loop scores: rigor and calibration climbed from 3 to 7, clarity and format fit fell, novelty stayed at 5 and significance at 5--6. The mean moved from \gradeMeanOne{} to \gradeMeanTwo{} to \gradeMeanThree{}. We would not defend any single cell to within a point.
+
+\section{Lessons from building it}
+
+The failures of the pipeline, stated plainly, so the next pair can skip them:
+\begin{enumerate}
+  \item \textbf{The dumbest baseline came last.} A lone robot heading for the lamp was the first thing an experienced swarm researcher would have run. It arrived in iteration~02 of v3, after two papers had been built around the collective.
+  \item \textbf{The closest prior work came late.} BEECLUST, the nearest neighbor of the slug stage, and the work on collective gradient sensing entered the references only in v3~\cite{slugbotv3}; graph localization only in v2. A day of reading before v1 would have shaped the question.
+  \item \textbf{Metrics that could not fail.} v1's completion test and v2's speed metric both passed broken systems. Both were caught by reviewers, not by design.
+  \item \textbf{Self-graded scores.} Reviewers, writer and meta-reviewer are one model. Fresh agents remove memory, not shared blind spots: neither side asked where the lamp is.
+  \item \textbf{One persona as a constant.} Reviewer~2's bar (a task the collective must win) is new research, so R1 and the Reject could not move whatever the writer did.
+  \item \textbf{Unverified promises and a stale site.} ``Done'' was written before it was checked, and the site was outside the loop.
+  \item \textbf{Costs only half logged,} and the human's time not at all, so the stop rule could not weigh what a point cost.
+  \item \textbf{The human's work is invisible in the record.} Of the 40 commits across the three repositories, 38 are authored by the AI; the other two are the human's pull-request merges. The decisions that mattered (the lamp is overhead, bench data is out of scope, stop here) live in conversation. Anyone auditing ``who did what'' from git alone would conclude the human did nothing, which is false.
+\end{enumerate}
+
+\section{Human learning or pipeline improvement?}
+\label{sec:confound}
+
+The three versions confound two things: the pipeline got better, and the human running it learned. We cannot separate them with this data. What follows is the human author's own view, from notes recorded over lunch on the day the analysis started, lightly edited. It is a perspective, not a finding.
+
+\textbf{Some ideas work far better than others.} ``Across the preprints I've been calling perspectives, some ideas work way better than others, and they're usually the ones I've thought about carefully for a long time. You can't brute-force that through prompting. Claude is very smart, but it doesn't yet seem to get very far-reaching concepts. And even if it does one day: if you project a trajectory far enough from where you stand, it doesn't matter how smart you are. You can't map all of that space. You can only choose a few paths. Really smart people can choose more, but it's still very finite compared with all the options. So I think people still have a role in charting courses.''
+
+\textbf{Riding the horse.} ``Implementation skill, I don't really know what that means anymore. Working with agents feels like being an equestrian. It's apt that the thing is called a harness: you put a harness on the horse and then you can ride it. It's a whole different set of skills. It takes you further, it's a horse, but it comes with its own challenges and tricks.''
+
+\textbf{Javelins into a viscous fluid.} ``Getting research out into the unknown is like throwing objects into a viscous fluid. Throw a rock into a lake and it won't hit the bottom. But a javelin might go all the way through and stick into the ground. Ideas need a lot of focus and vision, and a lot of force and momentum, to get out there. Without those they fizzle out as soon as they reach the frontier. So I'm trying to build scaffolding for that: a javelin, or a mass launcher, a railgun for research.''
+
+\textbf{What counts as a paper now?} ``Papers are kind of broken right now. One option is to take an idea up the technology readiness scale~\cite{mankins1995trl} and at least complete level six, so that you're ready to build and it will probably work, even if it's still a prototype. Another is what I'm doing here: an autonomous review process with iteration. It takes a lot of tokens and a lot of time, but I think it might get somewhere.''
+
+\textbf{The game has changed.} ``People compare this to chess, where for a while humans with engines competed as pairs, and then the engines did better without the humans~\cite{kasparov2010chess}. But this isn't chess. It's the whole expanse of what, for me, robotics could be. There are a lot of people looking at it, and I genuinely feel they're going in the wrong direction and I'm going in the right one. I don't think anybody knows how to do this well anymore, so it's hard to ask for advice. Now is the time to be a first mover.''
+
+\textbf{Expertise shows up in the prompt.} ``Talking with family about prompting, I realized there is a huge difference between someone educated and practiced in a field and someone who isn't. You can't really explain the nuance, or the effect it has on what comes back from an AI. Something about how the first part of a question sets the trajectory. For another person to really understand what you're trying to do, they'd have to have followed you your whole life, a digital twin, which I don't think is possible. So education is still worth it. A master's degree still does what education was meant to do, not what industry wanted it to do: it gives you intangible things that you can feel but can't describe, and that keep interacting with your life and getting richer. My engineering education keeps producing new insights years later. A PhD I'm less sure about. Every time I read what you're supposed to get from one, it seems I more or less have it already. There could be more rigor and deeper expertise. I'm still thinking about it. I hope to extract principles from all this that give me an independent version of that education.''
+
+\textbf{What the data can and cannot say about this.} The repositories support part of it. The decisions that moved the work most (lamp geometry, scope, stopping, publishing unedited reviews) came from the human, and none of them is in the commit history. The idea criteria did not move under the loop, which fits ``you can't brute-force it through prompting.'' What the data cannot show is the counterfactual: how the same loop would have done with an expert in swarm robotics steering it, or with no human at all. That is the experiment that would separate the two.
+
+\section{How this compares with established practice}
+\label{sec:practice}
+
+V.S.\ asked for honest feedback as a junior independent researcher. Here it is, measured against the yardsticks in Sec.~2 and against what the reviewer personas, who were asked to act as experienced researchers, said repeatedly.
+
+\textbf{What you did well, and what many established researchers do not.}
+\begin{itemize}
+  \item \textbf{You shipped.} An idea that sat for years became three public, runnable versions in a week. Most ideas never leave the notebook.
+  \item \textbf{You published your critics unedited,} including a Reject in every round. Very few labs do this.
+  \item \textbf{You set stop rules before revising} and obeyed them when the gains faded, instead of polishing forever.
+  \item \textbf{You let the data retract your claims.} The Advisor noted that ``students rarely do this unprompted.'' The abstract of v3 says a single robot wins. That sentence earns more trust than any positive result in it.
+  \item \textbf{You pushed back on reviewers with reasons} (lamp overhead, no hardware yet). Telling a wrong premise from a fair criticism is a senior skill.
+  \item \textbf{You credited the AI plainly and specifically.}
+\end{itemize}
+
+\textbf{Where to grow.}
+\begin{itemize}
+  \item \textbf{Problem choice first.} Alon's advice is to pick problems by feasibility and by how much you will learn, before committing~\cite{alon2009problem}. Here the question ``what can a collective do that one robot cannot?'' should have come before the robots. An established researcher would pick the task the collective must win, then design the swarm.
+  \item \textbf{Read before you build.} The nearest neighbors (BEECLUST, emergent taxis, graph localization) appeared one or two versions late. A day with the literature is cheap next to a review panel.
+  \item \textbf{Run the dumbest baseline in week one.}
+  \item \textbf{Write the claims before the prose}~\cite{whitesides2004paper}, yourself. Whitesides' group outlines a paper as a list of claims and the data behind each. That is exactly the ledger the loop had to discover.
+  \item \textbf{Pick one venue and write for it.} v3 aimed at a perspective venue and a full-paper venue at once, and the paper became neither.
+  \item \textbf{Get one outside reader.} The one thing no amount of same-model review can supply is a reader with different blind spots. A former lab mate, a domain expert, or a different model family on the final version only.
+  \item \textbf{Keep the human's decisions in the record.} A short \texttt{DECISIONS.md} per round would make your contribution visible and auditable.
+\end{itemize}
+On the PhD question, the evidence here is narrow but pointed: the parts that a PhD trains (choosing problems, knowing the literature, designing experiments that can fail, defending scope) are exactly the parts the loop could not supply and you had to.
+
+\section{A starting point: the companion kit}
+\label{sec:kit}
+
+The equivalent of a hardware design for this perspective is a set of documents another pair can use tomorrow. They are in \texttt{guides/} and on the project site.
+\begin{itemize}
+  \item \textbf{\texttt{SELF\_REVIEW\_TEMPLATE\_v2.md}.} The six-persona review, updated: a premise column in the Postdoc's audit (valid / wrong premise / out of scope), revision-vs-research tags on every Must item, a scripted edit-landed check before freezing, one human-written question per round, a ``would you pick this up?'' reader persona, and required cost logging. It deliberately contains no slop audit; that belongs to the humans at the end.
+  \item \textbf{\texttt{AGENT\_META\_SKILLS.md}.} Skills for the AI collaborator, expanded from the seed list in the v3 meta-review: claims ledger, baseline first, response-contract check, premise check, noise-aware scoring, cost per point, stop rules up front, revision-vs-research split, artifact sync, and decision logging.
+  \item \textbf{\texttt{HUMAN\_AUTHOR\_GUIDE.md}.} For the human: what to keep doing yourself when the AI writes (the abstract, the claims, the triage, the declines), how to read a review as a gradient, and when to stop.
+  \item \textbf{\texttt{FINAL\_REVIEW\_GUIDE.md}.} What the human authors do once, at the end, and decide on themselves: a slop audit (filler hedges, uncited claims, unverifiable references, generic phrasing), claim-survival tracking across versions, human-vs-AI edit attribution from git history, a comparison against well-regarded perspectives by established researchers, and, as an optional and expensive extra, blind A/B reading of versions.
+\end{itemize}
+
+\section{Limitations and open questions}
+
+This is one idea, one domain, one model family and five days. Every review and score, and our own grades, come from the same model that did the work, which can favor its own writing~\cite{panickssery2024selfpref}; we leave a multi-model or human panel to future work and do not claim the trends would survive one. The claim ledger was coded by one coder, and borderline cases between ``survived'' and ``narrowed'' could move. The lexical indicators are dictionary counts, good for flagging text and useless for judging it. Costs were partly logged, and working time not at all. The human's steering is mostly outside the record, so the human-learning confound (Sec.~\ref{sec:confound}) is open.
+
+Open questions, numbered so they can be claimed:
+\begin{enumerate}[leftmargin=1.6em]
+  \item \textbf{Outside calibration.} Re-score the three final versions with a different model family and with two human swarm-robotics researchers, blind to version. Do the trends hold?
+  \item \textbf{Separate the human from the pipeline.} Run the v3 loop on a fresh idea with no human steering, and with an expert steering, and compare.
+  \item \textbf{Does the loop help ideas at all?} Give the loop an explicit research step (choose and run a task the collective must win) and see whether significance moves.
+  \item \textbf{A reader persona.} Add a ``would I pick this up?'' reviewer and test whether it stops the drift from perspective to full paper.
+  \item \textbf{Cost-aware stopping.} Log writer, panel and human cost per round, and compare a points-per-token stop rule with the plateau rule.
+  \item \textbf{Blind A/B by readers.} Optional and expensive: ask readers to compare versions without labels.
+\end{enumerate}
+
+\section{A checklist for the next pair}
+\label{sec:checklist}
+
+\begin{enumerate}[leftmargin=1.6em]
+  \item Choose the venue and its bar before building. Write down the stop rules.
+  \item Human writes the question and the claims ledger first: claim, evidence, control that can fail, caveat.
+  \item Read the nearest ten papers. Name the closest neighbor and the dumbest baseline; run the baseline in week one.
+  \item Split tuning and reporting seeds from day one. Pre-register anything that might embarrass you.
+  \item Make every number in the text come from a script, and every page (paper, site, README) from the same source.
+  \item After each revision, grep the final text and the site for every phrase you said you removed.
+  \item Before acting on a review item, ask what it assumes. Fix silences; decline out-of-scope items in writing.
+  \item Tag review items as revision or new research. Revisions go in this paper; research goes in the next.
+  \item Log tokens, hours and your own minutes per round. Stop when points per unit cost fall below a floor.
+  \item Keep a \texttt{DECISIONS.md}. The human's judgment is the part worth auditing.
+  \item Get one reader from outside the loop before you post.
+  \item At the end, run the final-review guide yourself, and decide what to change.
+\end{enumerate}
+
+\section{Conclusion}
+
+Three versions of one idea, revised by an AI and reviewed by the same AI, became steadily more honest: the claims shrank to fit the evidence, the evidence grew to include a negative result, and the record of every criticism stayed public. They did not become a better idea. The significance of the work was decided by a question the first review asked and no revision could answer, and the format meant to inspire grew into a paper meant to defend. The parts that moved the work most (what to ask, what to believe about the world, when to stop) came from the human. For pairs like us, that suggests a division of labor: let the loop chase calibration, and keep the human on the trajectory.
+
+\section*{Note on AI collaboration}
+
+The project, its questions, the decision to run three experiments and this meta-analysis, and the views in Sec.~\ref{sec:confound} are the human author's. Claude Opus 5.5 (Anthropic), running at medium reasoning effort, wrote the analysis scripts, coded the claim ledger, graded the versions, made the figures and the site, drafted this text and the companion guides, and lightly edited the human author's recorded notes. The analysis is of work the same model did, and its grades are not independent. Per the human author's choice, this perspective received a single self-review at the end rather than a review loop.
+
+\section*{Acknowledgments}
+
+The slugbot idea took shape while V.S.\ was an undergraduate researcher, as credited in the slugbot repositories.
+
+\small
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
+\normalsize
+
+\appendix
+\section{Evidence freeze}
+\label{app:freeze}
+
+\begin{tabular}{@{}lll@{}}
+\toprule
+Version & Repository & Commit \\
+\midrule
+v1 & \texttt{CorelliaLab/slugbot} & \texttt{187560486034} \\
+v2 & \texttt{CorelliaLab/slugbot\_redux} & \texttt{235adba681a7} \\
+v3 & \texttt{CorelliaLab/slugbot\_recursive} & \texttt{005a27266543} \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\noindent To reproduce: \texttt{bash analysis/fetch\_sources.sh \&\& python3 analysis/measure.py \&\& node analysis/ux\_probe.mjs \&\& python3 analysis/plot.py}. \texttt{measure.py} refuses to run if a source is not at its frozen commit.
+
+\section{The claim ledger}
+\label{app:claims}
+
+{\small
+\input{generated/tab_claims}
+}
+
+\section{Using this repository with an AI agent}
+
+Clone it, run the reproduce line above, and start the agent with: \emph{``Read AGENTS.md. Then pick an open question from the paper and propose how to answer it with the scripts in \texttt{analysis/}.''}
+
+\end{document}

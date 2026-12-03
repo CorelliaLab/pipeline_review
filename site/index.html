@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pipeline Review</title>
+<meta name="description" content="A meta-analysis of three AI-built versions of one research perspective.">
+<meta property="og:title" content="Pipeline Review">
+<meta property="og:image" content="figures/fig_hero.png">
+<style>
+:root{--bg:#f7f4ee;--card:#fffdf9;--ink:#2b2d35;--muted:#62656f;--line:#e4ded2;
+ --teal:#2f8f88;--teal-soft:#e3f1ef;--gold:#c99a1e;--gold-soft:#f6edd2;--rust:#b4442f;
+ --s1:#00b894;--s2:#257de0;--s3:#f47230;--s4:#6a4ce2}
+@media (prefers-color-scheme:dark){:root{--bg:#18191d;--card:#212329;--ink:#ecebe6;--muted:#a3a5ad;--line:#34363e;
+ --teal:#5cc2ba;--teal-soft:#1f3533;--gold:#e0b84a;--gold-soft:#3a3220;--rust:#e58a73}}
+*{box-sizing:border-box} html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+.sans,.btn,.kicker,nav,table,.tabs,button,select,label{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif}
+main{max-width:900px;margin:0 auto;padding:48px 16px 40px}
+header{text-align:center}
+.kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);font-weight:600}
+h1{font-size:clamp(27px,5vw,42px);line-height:1.15;margin:.35em 0 .3em;font-weight:600}
+.tagline{color:var(--muted);font-size:clamp(16px,2.4vw,19px);margin:0 auto 1.2em;max-width:650px;font-style:italic}
+.authors{font-size:16px;line-height:1.8}.authors .ai{color:var(--muted);font-size:14.5px}
+.buttons{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:22px 0 6px}
+.btn{display:inline-flex;align-items:center;padding:9px 16px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font-size:15px;font-weight:500}
+.btn.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+figure{margin:32px 0} figure img{width:100%;display:block;border-radius:12px;border:1px solid var(--line);background:#fff}
+figcaption{color:var(--muted);font-size:14.5px;margin-top:10px;line-height:1.5}
+h2{font-size:25px;font-weight:600;margin:52px 0 12px}
+h2::before{content:"";display:block;width:36px;height:3px;background:var(--gold);border-radius:2px;margin-bottom:12px}
+h3{font-size:19px;margin:28px 0 8px}
+.abstract{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;text-decoration:none;color:inherit;display:flex;flex-direction:column}
+a.card:hover{border-color:var(--teal)}
+.card .tag{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);font-weight:600}
+.card h3{margin:.3em 0 .3em;font-size:18px}.card p{margin:0;color:var(--muted);font-size:15px;line-height:1.5}
+.card .go{margin-top:auto;padding-top:10px;font-size:14px;font-weight:600;color:var(--teal)}
+.card.featured{border:1.5px solid var(--teal);background:linear-gradient(180deg,var(--teal-soft),var(--card) 70%)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.stat b{display:block;font-size:26px;font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif}
+.stat span{color:var(--muted);font-size:13.5px;font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;line-height:1.35;display:block}
+blockquote{margin:14px 0;padding:10px 18px;border-left:3px solid var(--gold);background:var(--card);border-radius:0 10px 10px 0}
+blockquote p{margin:.3em 0}
+.note{background:var(--teal-soft);border-radius:14px;padding:16px 20px}
+pre{background:#25272e;color:#e9e6de;border-radius:12px;padding:16px 18px;overflow-x:auto;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86em;background:var(--gold-soft);padding:1px 5px;border-radius:4px}
+pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0;display:block;overflow-x:auto}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600}
+ol li,ul li{margin:.35em 0}
+footer{border-top:1px solid var(--line);margin-top:60px;padding-top:20px;color:var(--muted);font-size:14px;text-align:center}
+a{color:var(--teal)} .card{color:inherit} a.btn{color:var(--bg)} a.btn.alt{color:var(--ink)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:2}
+.tabs button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font-size:14px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.panel{display:none}.panel.on{display:block}
+@media (max-width:640px){main{padding-top:30px}.abstract{padding:16px}}
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <div class="kicker">Perspective · December 3, 2026 · evidence frozen 2026-12-03 12:25 UTC</div>
+  <h1>Pipeline Review: One Idea, Three AI-Built Perspectives, and What a Review Loop Did and Did Not Improve</h1>
+  <p class="tagline">A human and an AI wrote one robot-swarm idea up three times, the last time in a loop that reviewed and revised itself until the gains stopped. We read all three to see what the loop improved, what it could not, and what the next pair should do differently.</p>
+  <div class="authors sans">Von Simmons<sup>*</sup> &nbsp;·&nbsp; Claude Opus 5.5<sup>†</sup><br>
+<span class="ai"><sup>*</sup>Independent researcher · Contact: <a href="https://github.com/CorelliaLab/pipeline_review/issues">open an issue</a><br>
+<sup>†</sup>Anthropic, AI collaborator (analysis, figures, drafting, guides, site; medium reasoning effort)</span></div>
+  <div class="buttons">
+    <a class="btn" href="pipeline_review.pdf">Paper (PDF)</a>
+    <a class="btn alt" href="explorer.html">Explorer</a>
+    <a class="btn alt" href="guides.html">Companion guides</a>
+    <a class="btn alt" href="#checklist">Checklist</a>
+    <a class="btn alt" href="review.html">Self-review</a>
+    <a class="btn alt" href="https://github.com/CorelliaLab/pipeline_review">Code &amp; data</a>
+  </div>
+</header>
+
+<div class="stats"><div class="stat"><b>0 → 2 → 5</b><span>headline claims that survived review, v1 → v3 (of 5, 7, 7)</span></div><div class="stat"><b>6 / 10</b><span>in-loop significance, every round</span></div><div class="stat"><b>99%</b><span>of 148 reviewer facts held when re-checked</span></div><div class="stat"><b>10 → 22</b><span>pages, against a 6–10 page format</span></div><div class="stat"><b>87{,</b><span>words of review on record</span></div><div class="stat"><b>4</b><span>retired phrases still on the v3 project page</span></div></div>
+
+<figure><img src="figures/fig_hero.png" alt="Three panels: claim fates per version; in-loop scores for evidence, idea and clarity; page count per version" loading="lazy"><figcaption>The arc in one picture. (a) Each version's headline claims, and what the review of that same version did to them. (b) In the scored loop (v3), the criteria about evidence rose about two points while the criteria about the idea itself rose half a point and then stopped; clarity rose and fell back. The dashed line is the venue bar the loop aimed for. (c) Meanwhile the paper grew from 10 to 22 pages; the shaded band is the 6–10 pages the Open Perspective template asks for.</figcaption></figure>
+
+<h2>Abstract</h2>
+<div class="abstract">Between November 28 and December 3, 2026, one shelved idea for a touch-sensing robot swarm was written up three times by a human researcher and an AI collaborator: once to see if the “Open Perspective” format worked (v1), once to see if a self-review could improve it (v2), and once in a scored loop that revised and re-reviewed it until the gains stopped (v3). Every review was written by fresh instances of the same model and published unedited. This perspective reads all three repositories, frozen at 2026-12-03 12:25 UTC, and asks what the process improved. Claims became truer, not bigger: 0 of 5 v1 headline claims held as stated, 2 of 7 in v2 and 5 of 7 in v3, counting one claim v3 retracted before release. The loop moved evidence (pre-registration, paired and held-out tests, an honest negative) but barely moved the idea: in-loop significance sat at 6 out of 10 in every round, and one reviewer recommended Reject every time. Reviewer agents were rarely wrong on facts (99% of 148 checked claims held) and more often wrong on premises. Lexical “AI slop” was near zero throughout; the slop that mattered was claim-level, where words ran ahead of numbers in every round. Fixes promised in response letters did not always land, and the project page drifted from the paper. The perspective format held up for hand-off but strained under defense, growing from 10 to 22 pages. We release the analysis scripts, an interactive claim and score explorer, four companion guides for researcher–AI pairs, and a checklist. This is a perspective, not a result: one idea, one model, graded mostly by itself.</div>
+
+<h2 id="explore">Explore it in your browser</h2>
+<div class="grid sans">
+  <a class="card featured" href="explorer.html"><div class="tag">Interactive</div><h3>Claim and score explorer</h3><p>Follow every headline claim through its review, with links to the line that decided it, and plot any of the twelve scored criteria across the loop.</p><span class="go">Open the explorer →</span></a>
+  <a class="card" href="guides.html"><div class="tag">Companion kit</div><h3>Four guides</h3><p>Self-review template v2, meta-skills for the AI agent, guidance for human authors, and the final review the humans run before posting.</p><span class="go">Read the guides →</span></a>
+</div>
+
+<h2>What we found</h2>
+<h3>Claims got truer, not bigger</h3>
+<p>Every review round, in all three versions, said some version of the same thing: <i>the words around the numbers say more than the numbers do.</i> The numbers were almost never wrong. Across versions the words came down to meet them: the share of sentences anchored to a number or citation went from 38% to 54%, and generated numbers in the text from 0 to 176.</p>
+<h3>The loop moved evidence, not the idea</h3>
+<p>The scored loop added pre-registration, held-out seeds, paired tests and an honest negative (a lone robot beats the swarm on both benchmarks). Significance sat at 6 in every round and Reviewer 2 said Reject every time. The question that decides significance, a task the collective must win, was named in the first review and is new research, not revision.</p>
+<figure style="max-width:620px;margin-left:auto;margin-right:auto"><img src="figures/fig_scores.png" alt="Heatmap of twelve criteria across four iterations" loading="lazy"><figcaption>v3's twelve-criterion vector per iteration (final scores after the Postdoc's audit). A1/A2 are the Advisor's claims-vs-evidence and rigor, R1/R2 Reviewer 2's robustness and novelty, C1/C2 the Champion's significance and clarity, B1/B2 the Builder's hardware criteria, N1/N2 the Naturalist's, P1/P2 the Postdoc's soundness and reproducibility.</figcaption></figure>
+<h3>Reviewers were right about facts, wrong about premises</h3>
+<p>The meta-reviewer re-checked 148 factual claims by other reviewers; 99% held. The mistakes were premises (bodies shading a lamp that is actually overhead) and scope (bench data for a project with no hardware), which only the human could settle.</p>
+<figure><img src="figures/fig_reviews.png" alt="Reviewer audit verdicts per round, and response-letter statuses" loading="lazy"><figcaption>(a) In each round the Postdoc re-checked the other reviewers' factual claims against the code and data. (b) Status markers in each response letter, counted by script; “Done” is what the letter claimed, not what landed.</figcaption></figure>
+<h3>The slop was in the claims, not the words</h3>
+<p>Hedges, boosters, “AI words” and stock phrases were near zero in all three papers. They still overclaimed in every version, in plain, confident sentences. A style checker would have passed them all. What caught the problems was someone re-running the numbers.</p>
+<h3>The format strained under defense</h3>
+<p>The Open Perspective was built to inspire and hand off. Under a review loop it grew from 10 to 22 pages and 0 to 21 tables; on a phone the page grew from 10 to 14 screens, and the first runnable simulation moved from screen 2.84 to 3.66. The v3 page also kept a title and tagline the paper had retracted.</p>
+<figure style="max-width:620px;margin-left:auto;margin-right:auto"><img src="figures/fig_ux.png" alt="First phone screen of each project page" loading="lazy"><figcaption>The first phone screen of each project page (390$\times$844), rebuilt from each repository as its Pages workflow builds it.</figcaption></figure>
+<figure style="max-width:620px;margin-left:auto;margin-right:auto"><img src="figures/fig_grades.png" alt="One grader&#x27;s scores of each version on six criteria" loading="lazy"><figcaption></figcaption></figure>
+
+<h2>Human learning or a better pipeline?</h2>
+<p>The three versions confound two things: the pipeline improved, and the human running it learned. The data cannot separate them. Here is the human author's view, from notes recorded over lunch. It is a perspective, not a finding.</p>
+<blockquote><p>“Working with agents feels like being an equestrian. It's apt that the thing is called a harness: you put a harness on the horse and then you can ride it. It takes you further, but it comes with its own challenges and tricks.”</p></blockquote>
+<blockquote><p>“Getting research out into the unknown is like throwing objects into a viscous fluid. A rock won't hit the bottom of a lake. A javelin might go all the way through and stick in the ground. So I'm trying to build a javelin, or a railgun, for research.”</p></blockquote>
+<blockquote><p>“If you project a trajectory far enough from where you stand, it doesn't matter how smart you are. You can't map all of that space. So I think people still have a role in charting courses.”</p></blockquote>
+<p>The paper's Section 6 has the rest: what counts as a paper now (completing technology readiness level 6, or an autonomous review loop), why expertise shows up in the prompt, and whether a master's or a PhD still matters.</p>
+
+<h2>Honest feedback for a junior researcher</h2>
+<div class="two grid">
+<div class="card"><div class="tag">Keep doing</div><ul>
+<li>Shipping: a shelved idea became three public, runnable versions in a week.</li>
+<li>Publishing critics unedited, including a Reject every round.</li>
+<li>Setting stop rules first, and obeying them.</li>
+<li>Letting data retract claims, and putting the negative in the abstract.</li>
+<li>Pushing back on reviewers with reasons.</li></ul></div>
+<div class="card"><div class="tag">Grow here</div><ul>
+<li>Choose the problem first: the task the collective must win.</li>
+<li>Read for a day before building; run the dumbest baseline in week one.</li>
+<li>Write the claims yourself, before the prose.</li>
+<li>One venue per paper.</li>
+<li>One reader from outside the loop before posting.</li>
+<li>Keep your decisions in the record.</li></ul></div>
+</div>
+
+<h2 id="checklist">A checklist for the next pair</h2>
+<ol><li>Choose the venue and its bar before building. Write down the stop rules.</li><li>Human writes the question and the claims ledger first: claim, evidence, control that can fail, caveat.</li><li>Read the nearest ten papers. Name the closest neighbor and the dumbest baseline; run the baseline in week one.</li><li>Split tuning and reporting seeds from day one. Pre-register anything that might embarrass you.</li><li>Make every number in the text come from a script, and every page (paper, site, README) from the same source.</li><li>After each revision, grep the final text and the site for every phrase you said you removed.</li><li>Before acting on a review item, ask what it assumes. Fix silences; decline out-of-scope items in writing.</li><li>Tag review items as revision or new research. Revisions go in this paper; research goes in the next.</li><li>Log tokens, hours and your own minutes per round. Stop when points per unit cost fall below a floor.</li><li>Keep a <code>DECISIONS.md</code>. The human's judgment is the part worth auditing.</li><li>Get one reader from outside the loop before you post.</li><li>At the end, run the final-review guide yourself, and decide what to change.</li></ol>
+
+<h2>Use it with your AI agent</h2>
+<pre><code>git clone https://github.com/CorelliaLab/pipeline_review
+cd pipeline_review &amp;&amp; bash analysis/fetch_sources.sh
+# then tell your agent:
+"Read AGENTS.md. Pick an open question from the paper and propose how to answer it with analysis/."</code></pre>
+
+<h2>The three projects under review</h2>
+<div class="grid sans">
+  <a class="card" href="https://corellialab.github.io/slugbot/"><div class="tag">v1 · 1875604</div><h3>slugbot</h3><p>Can one person and an AI write an idea up as an Open Perspective? Built, then reviewed once.</p><span class="go">Project page →</span></a>
+  <a class="card" href="https://corellialab.github.io/slugbot_redux/"><div class="tag">v2 · 235adba</div><h3>slugbot_redux</h3><p>Can a version built from that review be better? One revision, one fresh review.</p><span class="go">Project page →</span></a>
+  <a class="card" href="https://corellialab.github.io/slugbot_recursive/"><div class="tag">v3 · 005a272</div><h3>slugbot_recursive</h3><p>Can a scored revise-review loop reach a venue's bar? Four rounds, a stop rule, a meta-review.</p><span class="go">Project page →</span></a>
+</div>
+
+<h2>How this was made</h2>
+<div class="note">The project and its questions, and the views on the human-learning question, are Von Simmons's. Claude Opus 5.5 wrote the analysis scripts, coded the claim ledger, graded the versions, made the figures and this site, and drafted the paper and guides. It is analyzing its own work, so its grades are not independent; outside calibration is open question 1. Per the author's choice there was no review loop, only a single self-review at the end.</div>
+
+<h2>Citation</h2>
+<pre><code>@misc{simmons2026pipelinereview,
+  author = {Simmons, Von and {Claude Opus 5.5}},
+  title  = {Pipeline Review: One Idea, Three AI-Built Perspectives, and What a Review Loop Did and Did Not Improve},
+  year   = {2026},
+  month  = {dec},
+  note   = {Perspective, December 3, 2026},
+  url    = {https://github.com/CorelliaLab/pipeline_review}
+}</code></pre>
+
+<footer>Code: MIT · Paper, guides, figures and text: CC BY 4.0 · Built by <code>tools/build_site.py</code> from the same sources as the paper.
+Page style after the <a href="https://corellialab.github.io/slugbot/">slugbot</a> project pages.</footer>
+</main>
+</body>
+</html>
