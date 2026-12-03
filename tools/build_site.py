@@ -20,7 +20,7 @@ import markdown
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 TEX = (ROOT / "paper/pipeline_review.tex").read_text()
-NUM = dict(re.findall(r"\\newcommand\{\\(\w+)\}\{([^}]*)\}", (ROOT / "paper/generated/numbers.tex").read_text()))
+NUM = {k: v.replace("{,}", ",") for k, v in re.findall(r"^\\newcommand\{\\(\w+)\}\{(.*)\}$", (ROOT / "paper/generated/numbers.tex").read_text(), re.M)}
 M = json.loads((ROOT / "results/metrics.json").read_text())
 CLAIMS = json.loads((ROOT / "analysis/claims.json").read_text())
 GRADES = json.loads((ROOT / "analysis/grades.json").read_text())
