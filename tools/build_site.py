@@ -4,7 +4,7 @@
 - site/index.html    project page; title, abstract and headline numbers come from
                      paper/pipeline_review.tex and paper/generated/numbers.tex
 - site/explorer.html claim ledger and score explorer (data from analysis/ and results/)
-- site/guides.html   the four companion guides, the checklist and the tweet thread
+- site/guides.html   the four companion guides
 - site/review.html   the single self-review (reviews/SELF_REVIEW.md)
 
 Usage: python3 tools/build_site.py   (needs the `markdown` package)
