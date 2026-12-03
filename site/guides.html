@@ -68,7 +68,7 @@ a{color:var(--teal)} .card{color:inherit} a.btn{color:var(--bg)} a.btn.alt{color
   <p class="tagline">Four documents another pair can use tomorrow, drawn from three rounds of building, reviewing and revising one idea.</p>
   <div class="buttons"><a class="btn alt" href="index.html">← Project page</a><a class="btn alt" href="pipeline_review.pdf">Paper</a><a class="btn alt" href="explorer.html">Explorer</a></div>
 </header>
-<nav class="tabs" role="tablist"><button data-t="self_review_template_v2">Self-review template v2</button><button data-t="agent_meta_skills">Meta-skills for the AI agent</button><button data-t="human_author_guide">Guidance for human authors</button><button data-t="final_review_guide">Final review (humans)</button><button data-t="tweets">Tweet thread draft</button></nav>
+<nav class="tabs" role="tablist"><button data-t="self_review_template_v2">Self-review template v2</button><button data-t="agent_meta_skills">Meta-skills for the AI agent</button><button data-t="human_author_guide">Guidance for human authors</button><button data-t="final_review_guide">Final review (humans)</button></nav>
 <section class="panel" id="self_review_template_v2"><p class="sans" style="font-size:14px"><a href="https://github.com/CorelliaLab/pipeline_review/blob/main/guides/SELF_REVIEW_TEMPLATE_v2.md">Markdown source</a></p><h1>Self-review template, v2</h1>
 <p><em>An updated version of the six-persona self-review from <a href="https://github.com/CorelliaLab/slugbot/blob/main/SELF_REVIEW_TEMPLATE.md">slugbot</a>, rewritten after three rounds of using it (slugbot, slugbot_redux, slugbot_recursive). The evidence behind each change is in the <a href="pipeline_review.pdf">Pipeline Review perspective</a>. This template is for the review <strong>inside</strong> a revision cycle. The human authors' end-of-project checks, including the slop audit, live in a separate document, <a href="guides.html#final_review_guide"><code>FINAL_REVIEW_GUIDE.md</code></a>, on purpose.</em></p>
 <hr />
@@ -616,38 +616,7 @@ git log --format='%(trailers:key=Co-Authored-By,valueonly)' | sort | uniq -c
 <td></td>
 </tr>
 </tbody>
-</table></section><section class="panel" id="tweets"><p class="sans" style="font-size:14px"><a href="https://github.com/CorelliaLab/pipeline_review/blob/main/TWEETS.md">Markdown source</a></p><h1>Tweet thread (draft)</h1>
-<p><em>A draft for the author to edit and post. Suggested media are listed under each post; the figures are in <code>paper/figures/</code>. Character counts are approximate and under 280. The person to tag is the author's call: <code>TODO(author)</code>.</em></p>
-<hr />
-<p><strong>1/7</strong>
-I wrote one robot-swarm idea up three times with an AI collaborator: once to try a format, once from a self-review, and once in a loop that reviewed and revised itself until the gains stopped.</p>
-<p>Then I had it read all three. What did the loop actually improve? 🧵</p>
-<p><em>Media: <code>fig_hero.png</code>. Link: project page.</em></p>
-<p><strong>2/7</strong>
-Claims got truer, not bigger.</p>
-<p>Headline claims that survived review: 0 of 5 in v1, 2 of 7 in v2, 5 of 7 in v3.</p>
-<p>Every review round said the same thing: the numbers were fine, the words around them said more than the numbers did.</p>
-<p><strong>3/7</strong>
-The loop moved evidence, not the idea.</p>
-<p>Pre-registration, held-out seeds, paired tests, and an honest negative (a single robot beats the swarm). But significance scored 6/10 in every round, and one reviewer said Reject every time.</p>
-<p>The question that decides significance is new research, not revision.</p>
-<p><em>Media: <code>fig_scores.png</code>.</em></p>
-<p><strong>4/7</strong>
-AI reviewers were right about facts (99% of 148 re-checked claims held) and wrong about premises: "robot bodies shade the lamp" assumes a lamp in the plane. Mine is overhead.</p>
-<p>Settling premises about the world was my job, not the model's.</p>
-<p><em>Media: <code>fig_reviews.png</code>.</em></p>
-<p><strong>5/7</strong>
-The "AI slop" wasn't in the words. Hedges, "delve", "pivotal", stock phrases: near zero in all three papers.</p>
-<p>They still overclaimed, in plain confident sentences. A style checker would pass them. Re-running the numbers caught them.</p>
-<p><strong>6/7</strong>
-And the format strained: a perspective meant to inspire grew from 10 to 22 pages under review pressure, and the project page kept a tagline the paper had retracted.</p>
-<p>So I wrote a kit: a self-review template v2, meta-skills for the AI, guidance for human authors, and a final-review guide.</p>
-<p><em>Media: <code>fig_ux.png</code>. Link: guides page.</em></p>
-<p><strong>7/7</strong>
-Everything is open: paper, scripts, claim ledger explorer, guides, and a checklist for researcher + AI pairs.</p>
-<p>Caveat: one idea, one model, graded mostly by itself. Outside eyes very welcome.</p>
-<p>TODO(author): tag
-[link]</p></section>
+</table></section>
 <script>
 const show = (t) => { document.querySelectorAll(".panel").forEach(p => p.classList.toggle("on", p.id===t));
   document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.t===t)); };

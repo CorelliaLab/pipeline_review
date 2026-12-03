@@ -383,7 +383,6 @@ def guides():
         ("agent_meta_skills", "Meta-skills for the AI agent", "guides/AGENT_META_SKILLS.md"),
         ("human_author_guide", "Guidance for human authors", "guides/HUMAN_AUTHOR_GUIDE.md"),
         ("final_review_guide", "Final review (humans)", "guides/FINAL_REVIEW_GUIDE.md"),
-        ("tweets", "Tweet thread draft", "TWEETS.md"),
     ]
     btns = "".join(f'<button data-t="{t}">{name}</button>' for t, name, _ in tabs)
     panels = "".join(f'<section class="panel" id="{t}"><p class="sans" style="font-size:14px"><a href="{REPO}/blob/main/{p}">Markdown source</a></p>{md(p)}</section>' for t, _, p in tabs)
