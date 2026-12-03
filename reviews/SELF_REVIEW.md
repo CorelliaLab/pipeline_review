@@ -40,7 +40,7 @@ The paper reads three versions of the slugbot perspective as data and argues fou
 
 **Must (before posting)**
 1. **R.** The author reads Sec. 6 and the site's quotes and confirms they say what was meant.
-2. **R.** The author decides who to tag in the thread (`TWEETS.md`, `TODO(author)`).
+2. **R.** The author decides who, if anyone, to tag when sharing it.
 
 **Should**
 3. **R.** Add Fig. 2's full-vector reading next to Fig. 1b in the text, so the post-hoc grouping is not the only view. *(Partly done: the caption and text point to Fig. 2.)*
