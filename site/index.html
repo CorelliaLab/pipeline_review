@@ -65,7 +65,7 @@ a{color:var(--teal)} .card{color:inherit} a.btn{color:var(--bg)} a.btn.alt{color
 <header>
   <div class="kicker">Perspective · December 3, 2026 · evidence frozen 2026-12-03 12:25 UTC</div>
   <h1>Pipeline Review: One Idea, Three AI-Built Perspectives, and What a Review Loop Did and Did Not Improve</h1>
-  <p class="tagline">A human and an AI wrote one robot-swarm idea up three times, the last time in a loop that reviewed and revised itself until the gains stopped. We read all three to see what the loop improved, what it could not, and what the next pair should do differently.</p>
+  <p class="tagline">One idea, written up three times by a human and an AI, each version trying to beat the last. What got better, and what didn’t?</p>
   <div class="authors sans">Von Simmons<sup>*</sup> &nbsp;·&nbsp; Claude Opus 5.5<sup>†</sup><br>
 <span class="ai"><sup>*</sup>Independent researcher · Contact: <a href="https://github.com/CorelliaLab/pipeline_review/issues">open an issue</a><br>
 <sup>†</sup>Anthropic, AI collaborator (analysis, figures, drafting, guides, site; medium reasoning effort)</span></div>
@@ -79,9 +79,19 @@ a{color:var(--teal)} .card{color:inherit} a.btn{color:var(--bg)} a.btn.alt{color
   </div>
 </header>
 
-<div class="stats"><div class="stat"><b>0 → 2 → 5</b><span>headline claims that survived review, v1 → v3 (of 5, 7, 7)</span></div><div class="stat"><b>6 / 10</b><span>in-loop significance, every round</span></div><div class="stat"><b>99%</b><span>of 148 reviewer facts held when re-checked</span></div><div class="stat"><b>10 → 22</b><span>pages, against a 6–10 page format</span></div><div class="stat"><b>87,897</b><span>words of review on record</span></div><div class="stat"><b>4</b><span>retired phrases still on the v3 project page</span></div></div>
+<h2>What happened</h2>
+<p>In late November 2026, Von Simmons and an AI collaborator (Claude) wrote up an old robot-swarm idea, <b>Slugbot</b>, as a short open paper with simulations you can run in a browser. Then they had fresh copies of the same AI act as six peer reviewers, and rewrote the paper to answer them: first once (version 2, <i>slugbot_redux</i>), then in an automatic loop that rewrote and re-reviewed itself until the review scores stopped improving (version 3, <i>slugbot_recursive</i>). Each version was trying to beat the last. This page looks back at all three to ask what that AI review-and-rewrite process actually improved. The short answer: the papers became much more honest about what their numbers show, but the core idea did not become more important, and the paper more than doubled in length.</p>
 
-<figure><img src="figures/fig_hero.png" alt="Three panels: claim fates per version; in-loop scores for evidence, idea and clarity; page count per version" loading="lazy"><figcaption>The arc in one picture. (a) Each version's headline claims, and what the review of that same version did to them. (b) In the scored loop (v3), the criteria about evidence rose about two points while the criteria about the idea itself rose half a point and then stopped; clarity rose and fell back. The dashed line is the venue bar the loop aimed for. (c) Meanwhile the paper grew from 10 to 22 pages; the shaded band is the 6–10 pages the Open Perspective template asks for.</figcaption></figure>
+<figure><a href="figures/fig_hero.png"><img src="figures/fig_hero.png" alt="Three panels: what happened to each version’s main claims; scores in the automatic loop; page count per version"></a><figcaption><b>Left:</b> what happened to each version’s main claims once reviewers checked them against the code and data. <b>Middle:</b> in the automatic loop, scores for the quality of the evidence went up; scores for the idea itself barely moved. <b>Right:</b> every rewrite made the paper longer. Tap the figure to enlarge it.</figcaption></figure>
+
+<h2>Three takeaways</h2>
+<div class="grid sans">
+  <div class="card"><div class="tag">1</div><h3>The claims got more honest</h3><p>In version 1, none of the five main claims held up as written when reviewers checked the code. By version 3, five of seven did. The fixes came from more careful experiments, not nicer wording.</p></div>
+  <div class="card"><div class="tag">2</div><h3>The core idea didn’t get bigger</h3><p>Reviewers rated the idea’s importance 6 out of 10 in every round. What would make it matter (a task the swarm does better than a single robot) needs new research, which a rewrite loop can’t do. So far, one robot alone does better.</p></div>
+  <div class="card"><div class="tag">3</div><h3>The slop was in the claims, not the wording</h3><p>The papers had almost none of the usual tells of AI writing. They still overclaimed, in plain, confident sentences. Re-checking the numbers caught it; a style check would not have.</p></div>
+</div>
+
+<div class="stats"><div class="stat"><b>0 → 2 → 5</b><span>main claims that still held after reviewers checked them, in versions 1, 2 and 3 (out of 5, 7 and 7)</span></div><div class="stat"><b>6 out of 10</b><span>how important reviewers rated the idea, in every round of the automatic loop</span></div><div class="stat"><b>99%</b><span>of the AI reviewers’ factual statements were correct when re-checked (148 checked)</span></div><div class="stat"><b>10 → 22</b><span>pages: how long the paper grew, against a 10-page limit for this format</span></div></div>
 
 <h2>Abstract</h2>
 <div class="abstract">Between November 28 and December 3, 2026, one shelved idea for a touch-sensing robot swarm was written up three times by a human researcher and an AI collaborator: once to see if the “Open Perspective” format worked (v1), once to see if a self-review could improve it (v2), and once in a scored loop that revised and re-reviewed it until the gains stopped (v3). Every review was written by fresh instances of the same model and published unedited. This perspective reads all three repositories, frozen at 2026-12-03 12:25 UTC, and asks what the process improved. Claims became truer, not bigger: 0 of 5 v1 headline claims held as stated, 2 of 7 in v2 and 5 of 7 in v3, counting one claim v3 retracted before release. The loop moved evidence (pre-registration, paired and held-out tests, an honest negative) but barely moved the idea: in-loop significance sat at 6 out of 10 in every round, and one reviewer recommended Reject every time. Reviewer agents were rarely wrong on facts (99% of 148 checked claims held) and more often wrong on premises. Lexical “AI slop” was near zero throughout; the slop that mattered was claim-level, where words ran ahead of numbers in every round. Fixes promised in response letters did not always land, and the project page drifted from the paper. The perspective format held up for hand-off but strained under defense, growing from 10 to 22 pages. We release the analysis scripts, an interactive claim and score explorer, four companion guides for researcher–AI pairs, and a checklist. This is a perspective, not a result: one idea, one model, graded mostly by itself.</div>
@@ -92,7 +102,7 @@ a{color:var(--teal)} .card{color:inherit} a.btn{color:var(--bg)} a.btn.alt{color
   <a class="card" href="guides.html"><div class="tag">Companion kit</div><h3>Four guides</h3><p>Self-review template v2, meta-skills for the AI agent, guidance for human authors, and the final review the humans run before posting.</p><span class="go">Read the guides →</span></a>
 </div>
 
-<h2>What we found</h2>
+<h2>The details</h2>
 <h3>Claims got truer, not bigger</h3>
 <p>Every review round, in all three versions, said some version of the same thing: <i>the words around the numbers say more than the numbers do.</i> The numbers were almost never wrong. Across versions the words came down to meet them: the share of sentences anchored to a number or citation went from 38% to 54%, and generated numbers in the text from 0 to 176.</p>
 <h3>The loop moved evidence, not the idea</h3>

@@ -136,12 +136,10 @@ def index():
     n = NUM
     commit = {s["key"]: s["commit"][:7] for s in SRC["sources"]}
     stats = [
-        (f"{n['survivedOne']} → {n['survivedTwo']} → {n['survivedThree']}", f"headline claims that survived review, v1 → v3 (of {n['claimsOne']}, {n['claimsTwo']}, {n['claimsThree']})"),
-        ("6 / 10", "in-loop significance, every round"),
-        (f"{n['auditHeldPct']}%", f"of {n['auditChecked']} reviewer facts held when re-checked"),
-        (f"{n['pagesOne']} → {n['pagesThree']}", "pages, against a 6–10 page format"),
-        (f"{n['reviewWords']}", "words of review on record"),
-        (f"{n['staleOnSite']}", "retired phrases still on the v3 project page"),
+        (f"{n['survivedOne']} → {n['survivedTwo']} → {n['survivedThree']}", f"main claims that still held after reviewers checked them, in versions 1, 2 and 3 (out of {n['claimsOne']}, {n['claimsTwo']} and {n['claimsThree']})"),
+        ("6 out of 10", "how important reviewers rated the idea, in every round of the automatic loop"),
+        (f"{n['auditHeldPct']}%", f"of the AI reviewers’ factual statements were correct when re-checked ({n['auditChecked']} checked)"),
+        (f"{n['pagesOne']} → {n['pagesThree']}", "pages: how long the paper grew, against a 10-page limit for this format"),
     ]
     stat_html = "".join(f'<div class="stat"><b>{a}</b><span>{b}</span></div>' for a, b in stats)
     checklist = "".join(f"<li>{c}</li>" for c in CHECKLIST)
@@ -149,7 +147,7 @@ def index():
 <header>
   <div class="kicker">Perspective · December 3, 2026 · evidence frozen {n['cutoff']}</div>
   <h1>{TITLE}</h1>
-  <p class="tagline">A human and an AI wrote one robot-swarm idea up three times, the last time in a loop that reviewed and revised itself until the gains stopped. We read all three to see what the loop improved, what it could not, and what the next pair should do differently.</p>
+  <p class="tagline">One idea, written up three times by a human and an AI, each version trying to beat the last. What got better, and what didn’t?</p>
   {AUTHORS}
   <div class="buttons">
     <a class="btn" href="pipeline_review.pdf">Paper (PDF)</a>
@@ -161,9 +159,19 @@ def index():
   </div>
 </header>
 
-<div class="stats">{stat_html}</div>
+<h2>What happened</h2>
+<p>In late November 2026, Von Simmons and an AI collaborator (Claude) wrote up an old robot-swarm idea, <b>Slugbot</b>, as a short open paper with simulations you can run in a browser. Then they had fresh copies of the same AI act as six peer reviewers, and rewrote the paper to answer them: first once (version 2, <i>slugbot_redux</i>), then in an automatic loop that rewrote and re-reviewed itself until the review scores stopped improving (version 3, <i>slugbot_recursive</i>). Each version was trying to beat the last. This page looks back at all three to ask what that AI review-and-rewrite process actually improved. The short answer: the papers became much more honest about what their numbers show, but the core idea did not become more important, and the paper more than doubled in length.</p>
 
-{fig("fig_hero", "Three panels: claim fates per version; in-loop scores for evidence, idea and clarity; page count per version")}
+<figure><a href="figures/fig_hero.png"><img src="figures/fig_hero.png" alt="Three panels: what happened to each version’s main claims; scores in the automatic loop; page count per version"></a><figcaption><b>Left:</b> what happened to each version’s main claims once reviewers checked them against the code and data. <b>Middle:</b> in the automatic loop, scores for the quality of the evidence went up; scores for the idea itself barely moved. <b>Right:</b> every rewrite made the paper longer. Tap the figure to enlarge it.</figcaption></figure>
+
+<h2>Three takeaways</h2>
+<div class="grid sans">
+  <div class="card"><div class="tag">1</div><h3>The claims got more honest</h3><p>In version 1, none of the five main claims held up as written when reviewers checked the code. By version 3, five of seven did. The fixes came from more careful experiments, not nicer wording.</p></div>
+  <div class="card"><div class="tag">2</div><h3>The core idea didn’t get bigger</h3><p>Reviewers rated the idea’s importance 6 out of 10 in every round. What would make it matter (a task the swarm does better than a single robot) needs new research, which a rewrite loop can’t do. So far, one robot alone does better.</p></div>
+  <div class="card"><div class="tag">3</div><h3>The slop was in the claims, not the wording</h3><p>The papers had almost none of the usual tells of AI writing. They still overclaimed, in plain, confident sentences. Re-checking the numbers caught it; a style check would not have.</p></div>
+</div>
+
+<div class="stats">{stat_html}</div>
 
 <h2>Abstract</h2>
 <div class="abstract">{ABSTRACT}</div>
@@ -174,7 +182,7 @@ def index():
   <a class="card" href="guides.html"><div class="tag">Companion kit</div><h3>Four guides</h3><p>Self-review template v2, meta-skills for the AI agent, guidance for human authors, and the final review the humans run before posting.</p><span class="go">Read the guides →</span></a>
 </div>
 
-<h2>What we found</h2>
+<h2>The details</h2>
 <h3>Claims got truer, not bigger</h3>
 <p>Every review round, in all three versions, said some version of the same thing: <i>the words around the numbers say more than the numbers do.</i> The numbers were almost never wrong. Across versions the words came down to meet them: the share of sentences anchored to a number or citation went from {n['anchoredOne']}% to {n['anchoredThree']}%, and generated numbers in the text from {n['macrosOne']} to {n['macrosThree']}.</p>
 <h3>The loop moved evidence, not the idea</h3>
